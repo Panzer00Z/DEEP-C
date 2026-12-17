@@ -19,7 +19,7 @@
 |  |  |
 |---|---|
 | **Focus** | Embedded firmware, electronics and mechanical design |
-| **Started** | Not recorded |
+| **Started** | November 2026 |
 | **Status** | In progress - enclosure and internals assembled, awaiting final wiring |
 | **Core hardware** | Adafruit NeoTrellis M4 Express (ATSAMD51G19A), 2.42 inch SSD1309 OLED, dual 4x4 silicone NeoPixel keypad, MAX17048 fuel gauge, PAM8302A class-D amplifier, 2000 mAh LiPo |
 | **Design tools** | KiCad 10, Python parametric CAD, OpenSCAD, Bambu Studio, C++ firmware, Python and Pygame emulator |
@@ -33,7 +33,7 @@ The electronics are deliberately built from modules that are already well-charac
 
 The firmware is the larger half of the project. It runs a real-time 4-track synth with 21 synthesis engines, 16 punch-in master effects, 16 drum kits split between 4-bit ADPCM ROM and real-time synthesis, and a sequencer with per-track polyrhythm, ratchets, microtiming and per-step parameter locks. The display is an animated 1-bit interface with a different scene for every track and a hand-drawn set of sea-creature sprites in the sound browser.
 
-Because the hardware was not finished when the firmware was written, the firmware was developed against a desktop emulator. The emulator compiles the exact production C++ classes into a native library and drives them from a Pygame chassis that reproduces the yellow enclosure, the silicone pad diffusers, the tilt slider and the switchable OLED phosphor, so the instrument could be built and verified without reflashing hardware on every change.
+Because the hardware was not finished when the firmware was written, the firmware was developed against a desktop emulator. The emulator compiles the exact production C++ classes into a native library and drives them from a Pygame chassis that reproduces the yellow enclosure, the silicone pad diffusers, the tilt slider and the switchable OLED color, so the instrument could be built and verified without reflashing hardware on every change.
 
 The enclosure itself is a three-part printed stack - a two-colour faceplate, a button grid with a stepped OLED bezel, and a combined chassis with a yellow rear skin - generated parametrically so that every clearance is a number rather than a guess. A matching marine carrying case with a TPU rim gasket and dual-density foam protects the unit in transit.
 
@@ -48,7 +48,7 @@ The enclosure itself is a three-part printed stack - a two-colour faceplate, a b
 
 The mechanical constraint came first. A 20.8 mm enclosure around a controller board, a 2000 mAh cell, an amplifier, a speaker and a display is not a case, it is a packing problem, and it had to be solved before the electronics could be laid out around it. The whole enclosure is generated from parameters, so the battery pocket, the display standoffs, the charger bay and the port cut-outs all stay consistent when any of them moves.
 
-The second decision was to use the breakout boards as they are rather than redrawing them. Each one has mounting holes that are too small for M3 and components sitting exactly where a screw would want to go, so the fix was to clamp them on verified bare corners - taken from Adafruit's own published CAD - with offset button-head screws that miss every pad and every part on the board.
+The second decision was to use the breakout boards as they are rather than redrawing them. Each one has mounting holes that are too small for M3 and components sitting exactly where a screw would want to go, so the fix was to clamp them on bare corners - taken from Adafruit's own published CAD - with offset button-head screws that miss every pad and every part on the board.
 
 The third decision was the power switch. Putting a mechanical switch in series with the battery means its contact resistance is in the path of every NeoPixel peak and every speaker peak, so the switch only pulls the boost converter's enable pin low instead. The battery current path never sees the switch, and USB-C charging keeps working with the unit switched off.
 
@@ -97,56 +97,20 @@ The last decision was about how to work. The firmware was written against a desk
 | OpenSCAD | 3D CAD | The companion model of the enclosure geometry, used to cross-check the generated solids. |
 | Bambu Studio | Fabrication | Slicing the multi-material parts for the X1C, including the AMS colour swaps that keep the yellow rear skin to four layers. |
 | C++ | Firmware | The instrument itself - the sequencer, the audio engine, the display UI and the LED mapper, built for the SAMD51 with the ARM GCC toolchain and the Raspberry Pi Pico SDK. |
-| Python and Pygame | Emulator | The desktop chassis that runs the production firmware classes natively, reproducing the enclosure, the pad diffusers, the tilt control and the switchable OLED phosphor. |
+| Python and Pygame | Emulator | The desktop chassis that runs the production firmware classes natively, reproducing the enclosure, the pad diffusers, the tilt control and the switchable OLED color. |
 | 3D printing on a Bambu Lab X1C with AMS | Fabrication | The three enclosure parts, the reset plunger and the carrying case, all oriented to print without supports. |
 | Soldering and hand assembly | Assembly | The internal harnesses - battery, charger, I2C daisy chain, the DAC pigtail and the bridge-tied speaker pair. |
 
 ### Build and testing
 
-The enclosure is printed and assembled, the modules are fitted in their bays and the display and keypads are seated on the controller. The harness wiring and the firmware bring-up on hardware are still outstanding, so the photographs below are of the real device as it stands rather than a finished instrument.
-
-<div align="center">
-
-<table>
-<tr>
-<td width="33%" align="center"><img src="photos/01-device-front.jpg" width="280" alt="The assembled DEEP-C seen from the front, showing the yellow faceplate with the DEEP-C lettering and submarine icon, the recessed OLED, the speaker grille and the two four-by-four silicone key grids"><br><sub>The finished faceplate</sub></td>
-<td width="33%" align="center"><img src="photos/02-device-rear.jpg" width="280" alt="The rear of the enclosure, an unbroken yellow skin inside the dark grey perimeter bumper, with the paperclip reset aperture at the lower left"><br><sub>Rear skin</sub></td>
-<td width="33%" align="center"><img src="photos/03-device-top.jpg" width="280" alt="The top edge of the finished unit, carrying the flush 3.5 mm audio jack, the power rocker and the USB-C port"><br><sub>Top edge</sub></td>
-<td width="33%" align="center"><img src="photos/04-interior-modules.jpg" width="280" alt="The enclosure interior with the USB-C charger and boost board, the class-D amplifier, the fuel gauge, the audio jack and the LiPo cell sitting in their printed bays"><br><sub>Internals</sub></td>
-<td width="33%" align="center"><img src="photos/05-interior-fitted.jpg" width="280" alt="The same interior with the OLED on its standoffs and both silicone keypads seated on the controller board, the display running the sonar sweep"><br><sub>Display and keypads fitted</sub></td>
-<td width="33%" align="center"><img src="photos/06-assembled-model.png" width="280" alt="The assembled multi-material 3D model of the enclosure with the yellow faceplate and dark grey chassis"><br><sub>Assembled model</sub></td>
-<td width="33%" align="center"><img src="photos/07-device-mockup.png" width="280" alt="Overall view of the finished device as a CAD render"><br><sub>Device mockup</sub></td>
-<td width="33%" align="center"><img src="photos/08-exploded-enclosure.png" width="280" alt="Exploded CAD assembly showing the faceplate, the button grid and bezel, and the combined chassis and rear skin"><br><sub>Exploded assembly</sub></td>
-</tr>
-<tr>
-<td width="33%" align="center"><img src="photos/01-device-front.jpg" width="280" alt="The assembled DEEP-C seen from the front, showing the yellow faceplate with the DEEP-C lettering and submarine icon, the recessed OLED, the speaker grille and the two four-by-four silicone key grids"><br><sub>The finished faceplate</sub></td>
-<td width="33%" align="center"><img src="photos/02-device-rear.jpg" width="280" alt="The rear of the enclosure, an unbroken yellow skin inside the dark grey perimeter bumper, with the paperclip reset aperture at the lower left"><br><sub>Rear skin</sub></td>
-<td width="33%" align="center"><img src="photos/03-device-top.jpg" width="280" alt="The top edge of the finished unit, carrying the flush 3.5 mm audio jack, the power rocker and the USB-C port"><br><sub>Top edge</sub></td>
-<td width="33%" align="center"><img src="photos/04-interior-modules.jpg" width="280" alt="The enclosure interior with the USB-C charger and boost board, the class-D amplifier, the fuel gauge, the audio jack and the LiPo cell sitting in their printed bays"><br><sub>Internals</sub></td>
-<td width="33%" align="center"><img src="photos/05-interior-fitted.jpg" width="280" alt="The same interior with the OLED on its standoffs and both silicone keypads seated on the controller board, the display running the sonar sweep"><br><sub>Display and keypads fitted</sub></td>
-<td width="33%" align="center"><img src="photos/06-assembled-model.png" width="280" alt="The assembled multi-material 3D model of the enclosure with the yellow faceplate and dark grey chassis"><br><sub>Assembled model</sub></td>
-<td width="33%" align="center"><img src="photos/07-device-mockup.png" width="280" alt="Overall view of the finished device as a CAD render"><br><sub>Device mockup</sub></td>
-<td width="33%" align="center"><img src="photos/08-exploded-enclosure.png" width="280" alt="Exploded CAD assembly showing the faceplate, the button grid and bezel, and the combined chassis and rear skin"><br><sub>Exploded assembly</sub></td>
-</tr>
-<tr>
-<td width="33%" align="center"><img src="photos/01-device-front.jpg" width="280" alt="The assembled DEEP-C seen from the front, showing the yellow faceplate with the DEEP-C lettering and submarine icon, the recessed OLED, the speaker grille and the two four-by-four silicone key grids"><br><sub>The finished faceplate</sub></td>
-<td width="33%" align="center"><img src="photos/02-device-rear.jpg" width="280" alt="The rear of the enclosure, an unbroken yellow skin inside the dark grey perimeter bumper, with the paperclip reset aperture at the lower left"><br><sub>Rear skin</sub></td>
-<td width="33%" align="center"><img src="photos/03-device-top.jpg" width="280" alt="The top edge of the finished unit, carrying the flush 3.5 mm audio jack, the power rocker and the USB-C port"><br><sub>Top edge</sub></td>
-<td width="33%" align="center"><img src="photos/04-interior-modules.jpg" width="280" alt="The enclosure interior with the USB-C charger and boost board, the class-D amplifier, the fuel gauge, the audio jack and the LiPo cell sitting in their printed bays"><br><sub>Internals</sub></td>
-<td width="33%" align="center"><img src="photos/05-interior-fitted.jpg" width="280" alt="The same interior with the OLED on its standoffs and both silicone keypads seated on the controller board, the display running the sonar sweep"><br><sub>Display and keypads fitted</sub></td>
-<td width="33%" align="center"><img src="photos/06-assembled-model.png" width="280" alt="The assembled multi-material 3D model of the enclosure with the yellow faceplate and dark grey chassis"><br><sub>Assembled model</sub></td>
-<td width="33%" align="center"><img src="photos/07-device-mockup.png" width="280" alt="Overall view of the finished device as a CAD render"><br><sub>Device mockup</sub></td>
-<td width="33%" align="center"><img src="photos/08-exploded-enclosure.png" width="280" alt="Exploded CAD assembly showing the faceplate, the button grid and bezel, and the combined chassis and rear skin"><br><sub>Exploded assembly</sub></td>
-</tr>
-</table>
-</div>
+The enclosure is printed and assembled, the modules are fitted in their bays and the display and keypads are seated on the controller. The harness wiring and the firmware bring-up on hardware are still outstanding, so the photographs in the full gallery below are of the real device as it stands rather than a finished instrument.
 
 ### Results
 
 **What went well**
 
 - Generating the enclosure parametrically turned fitment into arithmetic. Every clearance in the case is a dimension in the generator, so the battery pocket, the display standoffs and the port cut-outs stay consistent with each other instead of being nudged by hand.
-- Clamping the breakout boards on verified bare corners, taken from Adafruit's own published CAD, meant the boards could be held without drilling them and without a screw head landing on a pad or a component.
+- Clamping the breakout boards on bare corners, taken from Adafruit's own published CAD, meant the boards could be held without drilling them and without a screw head landing on a pad or a component.
 - Switching the boost converter's enable pin rather than the battery kept the master switch off the high-current path, so it stays a small part and the voltage does not sag when the pads light up.
 - Using a switched 3.5 mm jack meant the speaker mutes itself when headphones go in, with no extra switching electronics and no amplifier in the signal path.
 - Building the desktop emulator around the production C++ classes meant the sequencer, the effects and the display scenes could be tuned and verified on the desk instead of by reflashing hardware on every change.
@@ -181,899 +145,83 @@ The real device, the mechanical and electrical design, the firmware, and the han
 <td width="33%" align="center"><img src="photos/01-device-front.jpg" width="280" alt="The assembled DEEP-C seen from the front, showing the yellow faceplate with the DEEP-C lettering and submarine icon, the recessed OLED, the speaker grille and the two four-by-four silicone key grids"><br><sub>The finished faceplate</sub></td>
 <td width="33%" align="center"><img src="photos/02-device-rear.jpg" width="280" alt="The rear of the enclosure, an unbroken yellow skin inside the dark grey perimeter bumper, with the paperclip reset aperture at the lower left"><br><sub>Rear skin</sub></td>
 <td width="33%" align="center"><img src="photos/03-device-top.jpg" width="280" alt="The top edge of the finished unit, carrying the flush 3.5 mm audio jack, the power rocker and the USB-C port"><br><sub>Top edge</sub></td>
-<td width="33%" align="center"><img src="photos/04-interior-modules.jpg" width="280" alt="The enclosure interior with the USB-C charger and boost board, the class-D amplifier, the fuel gauge, the audio jack and the LiPo cell sitting in their printed bays"><br><sub>Internals</sub></td>
-<td width="33%" align="center"><img src="photos/05-interior-fitted.jpg" width="280" alt="The same interior with the OLED on its standoffs and both silicone keypads seated on the controller board, the display running the sonar sweep"><br><sub>Display and keypads fitted</sub></td>
-<td width="33%" align="center"><img src="photos/06-assembled-model.png" width="280" alt="The assembled multi-material 3D model of the enclosure with the yellow faceplate and dark grey chassis"><br><sub>Assembled model</sub></td>
-<td width="33%" align="center"><img src="photos/07-device-mockup.png" width="280" alt="Overall view of the finished device as a CAD render"><br><sub>Device mockup</sub></td>
-<td width="33%" align="center"><img src="photos/08-exploded-enclosure.png" width="280" alt="Exploded CAD assembly showing the faceplate, the button grid and bezel, and the combined chassis and rear skin"><br><sub>Exploded assembly</sub></td>
-<td width="33%" align="center"><img src="photos/09-print-cards.png" width="280" alt="Each printed part shown with its print orientation and nozzle assignment"><br><sub>Print cards</sub></td>
-<td width="33%" align="center"><img src="photos/10-fitment-map.png" width="280" alt="Internal hardware fitment map, with the Z-height of every module inside the chassis"><br><sub>Fitment map</sub></td>
-<td width="33%" align="center"><img src="photos/11-system-architecture.png" width="280" alt="System architecture and wiring overview across the four schematic sections"><br><sub>System architecture</sub></td>
-<td width="33%" align="center"><img src="photos/12-power-charging.png" width="280" alt="Section 1: the LiPo, the MAX17048 fuel gauge, the bq25185 charger with its 5 V boost, and the power rocker wired to the enable pin"><br><sub>Power and charging</sub></td>
-<td width="33%" align="center"><img src="photos/13-mcu-usb.png" width="280" alt="Section 2: the NeoTrellis M4 Express with the internal micro-USB plug carrying USB-C charging and data into the board"><br><sub>MCU and USB data</sub></td>
-<td width="33%" align="center"><img src="photos/14-i2c-bus.png" width="280" alt="Section 3: the shared 400 kHz I2C bus running from the controller to the fuel gauge and on to the OLED"><br><sub>I2C display and gauge</sub></td>
-<td width="33%" align="center"><img src="photos/15-audio-amp.png" width="280" alt="Section 4: the TRS pigtail, the switched 3.5 mm breakout, the passive stereo-to-mono summing network and the class-D amplifier"><br><sub>Audio out and amplifier</sub></td>
-<td width="33%" align="center"><img src="photos/16-emu-overview.png" width="280" alt="The desktop emulator showing the four-track pattern overview"><br><sub>Emulator overview</sub></td>
-<td width="33%" align="center"><img src="photos/17-emu-lead.png" width="280" alt="The emulator's lead sequencer view"><br><sub>Lead sequencer</sub></td>
-<td width="33%" align="center"><img src="photos/18-emu-bass.png" width="280" alt="The emulator's bass view with the on-screen keyboard and root scale"><br><sub>Bass view</sub></td>
-<td width="33%" align="center"><img src="photos/19-emu-drum.png" width="280" alt="The emulator's drum view, showing the per-voice step matrix"><br><sub>Drum step matrix</sub></td>
-<td width="33%" align="center"><img src="photos/20-emu-boot.png" width="280" alt="The emulator's boot splash and sonar sweep"><br><sub>Boot splash</sub></td>
-<td width="33%" align="center"><img src="photos/21-emu-minigame.png" width="280" alt="The ABYSS RUN mini-game running inside the emulator's display panel"><br><sub>ABYSS RUN</sub></td>
-<td width="33%" align="center"><img src="photos/22-oled-overview.png" width="280" alt="The four-track pattern overview as drawn on the 128 by 64 OLED"><br><sub>Track overview</sub></td>
-<td width="33%" align="center"><img src="photos/23-oled-lead.png" width="280" alt="The lead track scene, a submarine sonar display"><br><sub>Lead scene</sub></td>
-<td width="33%" align="center"><img src="photos/24-oled-bass.png" width="280" alt="The bass track scene, an abyssal diver"><br><sub>Bass scene</sub></td>
-<td width="33%" align="center"><img src="photos/25-oled-pad.png" width="280" alt="The pad track scene, a jellyfish reef"><br><sub>Pad scene</sub></td>
-<td width="33%" align="center"><img src="photos/26-oled-drums.png" width="280" alt="The drum track scene, a submarine cockpit"><br><sub>Drum scene</sub></td>
-<td width="33%" align="center"><img src="photos/27-oled-drum-kit.png" width="280" alt="The drum kit browser, listing the hybrid sampled and synthesised kits"><br><sub>Drum kit browser</sub></td>
-<td width="33%" align="center"><img src="photos/28-oled-sound-select.png" width="280" alt="The sound browser, with the 1-bit marine creatures standing in for each engine"><br><sub>Sound browser</sub></td>
-<td width="33%" align="center"><img src="photos/29-oled-fx.png" width="280" alt="The punch-in master effects overlay, with the active effect highlighted"><br><sub>Effects overlay</sub></td>
-<td width="33%" align="center"><img src="photos/30-oled-minigame.png" width="280" alt="ABYSS RUN rendered natively in the OLED framebuffer"><br><sub>ABYSS RUN on the OLED</sub></td>
-<td width="33%" align="center"><img src="photos/31-oled-boot.png" width="280" alt="The boot splash as it appears on the OLED"><br><sub>Boot splash</sub></td>
-<td width="33%" align="center"><img src="photos/32-pelican-case.png" width="280" alt="The marine carrying case around the device, with its TPU rim gasket and cam latches"><br><sub>Carrying case</sub></td>
-<td width="33%" align="center"><img src="photos/33-pelican-exploded.png" width="280" alt="Exploded view of the case: the lower tub, the upper lid and the two cam draw latches"><br><sub>Case parts</sub></td>
-<td width="33%" align="center"><img src="photos/34-pelican-print-cards.png" width="280" alt="The case parts laid out for printing, with their bed orientation"><br><sub>Case print cards</sub></td>
-<td width="33%" align="center"><img src="photos/35-idle-screensaver.gif" width="280" alt="The animated underwater screensaver that runs when the instrument is idle"><br><sub>Idle screensaver</sub></td>
-<td width="33%" align="center"><img src="photos/36-art-angler.png" width="280" alt="The 1-bit anglerfish sprite"><br><sub>Angler</sub></td>
-<td width="33%" align="center"><img src="photos/37-art-clam.png" width="280" alt="The 1-bit clam sprite"><br><sub>Clam</sub></td>
-<td width="33%" align="center"><img src="photos/38-art-cthulu.png" width="280" alt="The 1-bit Cthulhu sprite"><br><sub>Cthulhu</sub></td>
-<td width="33%" align="center"><img src="photos/39-art-jellyfish.png" width="280" alt="The 1-bit jellyfish sprite"><br><sub>Jellyfish</sub></td>
-<td width="33%" align="center"><img src="photos/40-art-manta.png" width="280" alt="The 1-bit manta ray sprite"><br><sub>Manta ray</sub></td>
-<td width="33%" align="center"><img src="photos/41-art-nautilus.png" width="280" alt="The 1-bit nautilus sprite"><br><sub>Nautilus</sub></td>
-<td width="33%" align="center"><img src="photos/42-art-seahorse.png" width="280" alt="The 1-bit seahorse sprite"><br><sub>Seahorse</sub></td>
-<td width="33%" align="center"><img src="photos/43-art-shark.png" width="280" alt="The 1-bit shark sprite"><br><sub>Shark</sub></td>
-<td width="33%" align="center"><img src="photos/44-art-squid.png" width="280" alt="The 1-bit squid sprite"><br><sub>Squid</sub></td>
-<td width="33%" align="center"><img src="photos/45-art-swordfish.png" width="280" alt="The 1-bit swordfish sprite"><br><sub>Swordfish</sub></td>
-<td width="33%" align="center"><img src="photos/46-art-treasure.png" width="280" alt="The 1-bit treasure chest sprite"><br><sub>Treasure</sub></td>
-<td width="33%" align="center"><img src="photos/47-art-turtle.png" width="280" alt="The 1-bit turtle sprite"><br><sub>Turtle</sub></td>
-<td width="33%" align="center"><img src="photos/48-art-crab.png" width="280" alt="The 1-bit crab sprite"><br><sub>Crab</sub></td>
-<td width="33%" align="center"><img src="photos/49-art-dolphin.png" width="280" alt="The 1-bit dolphin sprite"><br><sub>Dolphin</sub></td>
-<td width="33%" align="center"><img src="photos/50-art-moray.png" width="280" alt="The 1-bit moray eel sprite"><br><sub>Moray eel</sub></td>
-<td width="33%" align="center"><img src="photos/51-art-whale.png" width="280" alt="The 1-bit whale sprite"><br><sub>Whale</sub></td>
 </tr>
 <tr>
-<td width="33%" align="center"><img src="photos/01-device-front.jpg" width="280" alt="The assembled DEEP-C seen from the front, showing the yellow faceplate with the DEEP-C lettering and submarine icon, the recessed OLED, the speaker grille and the two four-by-four silicone key grids"><br><sub>The finished faceplate</sub></td>
-<td width="33%" align="center"><img src="photos/02-device-rear.jpg" width="280" alt="The rear of the enclosure, an unbroken yellow skin inside the dark grey perimeter bumper, with the paperclip reset aperture at the lower left"><br><sub>Rear skin</sub></td>
-<td width="33%" align="center"><img src="photos/03-device-top.jpg" width="280" alt="The top edge of the finished unit, carrying the flush 3.5 mm audio jack, the power rocker and the USB-C port"><br><sub>Top edge</sub></td>
 <td width="33%" align="center"><img src="photos/04-interior-modules.jpg" width="280" alt="The enclosure interior with the USB-C charger and boost board, the class-D amplifier, the fuel gauge, the audio jack and the LiPo cell sitting in their printed bays"><br><sub>Internals</sub></td>
 <td width="33%" align="center"><img src="photos/05-interior-fitted.jpg" width="280" alt="The same interior with the OLED on its standoffs and both silicone keypads seated on the controller board, the display running the sonar sweep"><br><sub>Display and keypads fitted</sub></td>
 <td width="33%" align="center"><img src="photos/06-assembled-model.png" width="280" alt="The assembled multi-material 3D model of the enclosure with the yellow faceplate and dark grey chassis"><br><sub>Assembled model</sub></td>
-<td width="33%" align="center"><img src="photos/07-device-mockup.png" width="280" alt="Overall view of the finished device as a CAD render"><br><sub>Device mockup</sub></td>
-<td width="33%" align="center"><img src="photos/08-exploded-enclosure.png" width="280" alt="Exploded CAD assembly showing the faceplate, the button grid and bezel, and the combined chassis and rear skin"><br><sub>Exploded assembly</sub></td>
-<td width="33%" align="center"><img src="photos/09-print-cards.png" width="280" alt="Each printed part shown with its print orientation and nozzle assignment"><br><sub>Print cards</sub></td>
-<td width="33%" align="center"><img src="photos/10-fitment-map.png" width="280" alt="Internal hardware fitment map, with the Z-height of every module inside the chassis"><br><sub>Fitment map</sub></td>
-<td width="33%" align="center"><img src="photos/11-system-architecture.png" width="280" alt="System architecture and wiring overview across the four schematic sections"><br><sub>System architecture</sub></td>
-<td width="33%" align="center"><img src="photos/12-power-charging.png" width="280" alt="Section 1: the LiPo, the MAX17048 fuel gauge, the bq25185 charger with its 5 V boost, and the power rocker wired to the enable pin"><br><sub>Power and charging</sub></td>
-<td width="33%" align="center"><img src="photos/13-mcu-usb.png" width="280" alt="Section 2: the NeoTrellis M4 Express with the internal micro-USB plug carrying USB-C charging and data into the board"><br><sub>MCU and USB data</sub></td>
-<td width="33%" align="center"><img src="photos/14-i2c-bus.png" width="280" alt="Section 3: the shared 400 kHz I2C bus running from the controller to the fuel gauge and on to the OLED"><br><sub>I2C display and gauge</sub></td>
-<td width="33%" align="center"><img src="photos/15-audio-amp.png" width="280" alt="Section 4: the TRS pigtail, the switched 3.5 mm breakout, the passive stereo-to-mono summing network and the class-D amplifier"><br><sub>Audio out and amplifier</sub></td>
-<td width="33%" align="center"><img src="photos/16-emu-overview.png" width="280" alt="The desktop emulator showing the four-track pattern overview"><br><sub>Emulator overview</sub></td>
-<td width="33%" align="center"><img src="photos/17-emu-lead.png" width="280" alt="The emulator's lead sequencer view"><br><sub>Lead sequencer</sub></td>
-<td width="33%" align="center"><img src="photos/18-emu-bass.png" width="280" alt="The emulator's bass view with the on-screen keyboard and root scale"><br><sub>Bass view</sub></td>
-<td width="33%" align="center"><img src="photos/19-emu-drum.png" width="280" alt="The emulator's drum view, showing the per-voice step matrix"><br><sub>Drum step matrix</sub></td>
-<td width="33%" align="center"><img src="photos/20-emu-boot.png" width="280" alt="The emulator's boot splash and sonar sweep"><br><sub>Boot splash</sub></td>
-<td width="33%" align="center"><img src="photos/21-emu-minigame.png" width="280" alt="The ABYSS RUN mini-game running inside the emulator's display panel"><br><sub>ABYSS RUN</sub></td>
-<td width="33%" align="center"><img src="photos/22-oled-overview.png" width="280" alt="The four-track pattern overview as drawn on the 128 by 64 OLED"><br><sub>Track overview</sub></td>
-<td width="33%" align="center"><img src="photos/23-oled-lead.png" width="280" alt="The lead track scene, a submarine sonar display"><br><sub>Lead scene</sub></td>
-<td width="33%" align="center"><img src="photos/24-oled-bass.png" width="280" alt="The bass track scene, an abyssal diver"><br><sub>Bass scene</sub></td>
-<td width="33%" align="center"><img src="photos/25-oled-pad.png" width="280" alt="The pad track scene, a jellyfish reef"><br><sub>Pad scene</sub></td>
-<td width="33%" align="center"><img src="photos/26-oled-drums.png" width="280" alt="The drum track scene, a submarine cockpit"><br><sub>Drum scene</sub></td>
-<td width="33%" align="center"><img src="photos/27-oled-drum-kit.png" width="280" alt="The drum kit browser, listing the hybrid sampled and synthesised kits"><br><sub>Drum kit browser</sub></td>
-<td width="33%" align="center"><img src="photos/28-oled-sound-select.png" width="280" alt="The sound browser, with the 1-bit marine creatures standing in for each engine"><br><sub>Sound browser</sub></td>
-<td width="33%" align="center"><img src="photos/29-oled-fx.png" width="280" alt="The punch-in master effects overlay, with the active effect highlighted"><br><sub>Effects overlay</sub></td>
-<td width="33%" align="center"><img src="photos/30-oled-minigame.png" width="280" alt="ABYSS RUN rendered natively in the OLED framebuffer"><br><sub>ABYSS RUN on the OLED</sub></td>
-<td width="33%" align="center"><img src="photos/31-oled-boot.png" width="280" alt="The boot splash as it appears on the OLED"><br><sub>Boot splash</sub></td>
-<td width="33%" align="center"><img src="photos/32-pelican-case.png" width="280" alt="The marine carrying case around the device, with its TPU rim gasket and cam latches"><br><sub>Carrying case</sub></td>
-<td width="33%" align="center"><img src="photos/33-pelican-exploded.png" width="280" alt="Exploded view of the case: the lower tub, the upper lid and the two cam draw latches"><br><sub>Case parts</sub></td>
-<td width="33%" align="center"><img src="photos/34-pelican-print-cards.png" width="280" alt="The case parts laid out for printing, with their bed orientation"><br><sub>Case print cards</sub></td>
-<td width="33%" align="center"><img src="photos/35-idle-screensaver.gif" width="280" alt="The animated underwater screensaver that runs when the instrument is idle"><br><sub>Idle screensaver</sub></td>
-<td width="33%" align="center"><img src="photos/36-art-angler.png" width="280" alt="The 1-bit anglerfish sprite"><br><sub>Angler</sub></td>
-<td width="33%" align="center"><img src="photos/37-art-clam.png" width="280" alt="The 1-bit clam sprite"><br><sub>Clam</sub></td>
-<td width="33%" align="center"><img src="photos/38-art-cthulu.png" width="280" alt="The 1-bit Cthulhu sprite"><br><sub>Cthulhu</sub></td>
-<td width="33%" align="center"><img src="photos/39-art-jellyfish.png" width="280" alt="The 1-bit jellyfish sprite"><br><sub>Jellyfish</sub></td>
-<td width="33%" align="center"><img src="photos/40-art-manta.png" width="280" alt="The 1-bit manta ray sprite"><br><sub>Manta ray</sub></td>
-<td width="33%" align="center"><img src="photos/41-art-nautilus.png" width="280" alt="The 1-bit nautilus sprite"><br><sub>Nautilus</sub></td>
-<td width="33%" align="center"><img src="photos/42-art-seahorse.png" width="280" alt="The 1-bit seahorse sprite"><br><sub>Seahorse</sub></td>
-<td width="33%" align="center"><img src="photos/43-art-shark.png" width="280" alt="The 1-bit shark sprite"><br><sub>Shark</sub></td>
-<td width="33%" align="center"><img src="photos/44-art-squid.png" width="280" alt="The 1-bit squid sprite"><br><sub>Squid</sub></td>
-<td width="33%" align="center"><img src="photos/45-art-swordfish.png" width="280" alt="The 1-bit swordfish sprite"><br><sub>Swordfish</sub></td>
-<td width="33%" align="center"><img src="photos/46-art-treasure.png" width="280" alt="The 1-bit treasure chest sprite"><br><sub>Treasure</sub></td>
-<td width="33%" align="center"><img src="photos/47-art-turtle.png" width="280" alt="The 1-bit turtle sprite"><br><sub>Turtle</sub></td>
-<td width="33%" align="center"><img src="photos/48-art-crab.png" width="280" alt="The 1-bit crab sprite"><br><sub>Crab</sub></td>
-<td width="33%" align="center"><img src="photos/49-art-dolphin.png" width="280" alt="The 1-bit dolphin sprite"><br><sub>Dolphin</sub></td>
-<td width="33%" align="center"><img src="photos/50-art-moray.png" width="280" alt="The 1-bit moray eel sprite"><br><sub>Moray eel</sub></td>
-<td width="33%" align="center"><img src="photos/51-art-whale.png" width="280" alt="The 1-bit whale sprite"><br><sub>Whale</sub></td>
 </tr>
 <tr>
-<td width="33%" align="center"><img src="photos/01-device-front.jpg" width="280" alt="The assembled DEEP-C seen from the front, showing the yellow faceplate with the DEEP-C lettering and submarine icon, the recessed OLED, the speaker grille and the two four-by-four silicone key grids"><br><sub>The finished faceplate</sub></td>
-<td width="33%" align="center"><img src="photos/02-device-rear.jpg" width="280" alt="The rear of the enclosure, an unbroken yellow skin inside the dark grey perimeter bumper, with the paperclip reset aperture at the lower left"><br><sub>Rear skin</sub></td>
-<td width="33%" align="center"><img src="photos/03-device-top.jpg" width="280" alt="The top edge of the finished unit, carrying the flush 3.5 mm audio jack, the power rocker and the USB-C port"><br><sub>Top edge</sub></td>
-<td width="33%" align="center"><img src="photos/04-interior-modules.jpg" width="280" alt="The enclosure interior with the USB-C charger and boost board, the class-D amplifier, the fuel gauge, the audio jack and the LiPo cell sitting in their printed bays"><br><sub>Internals</sub></td>
-<td width="33%" align="center"><img src="photos/05-interior-fitted.jpg" width="280" alt="The same interior with the OLED on its standoffs and both silicone keypads seated on the controller board, the display running the sonar sweep"><br><sub>Display and keypads fitted</sub></td>
-<td width="33%" align="center"><img src="photos/06-assembled-model.png" width="280" alt="The assembled multi-material 3D model of the enclosure with the yellow faceplate and dark grey chassis"><br><sub>Assembled model</sub></td>
 <td width="33%" align="center"><img src="photos/07-device-mockup.png" width="280" alt="Overall view of the finished device as a CAD render"><br><sub>Device mockup</sub></td>
 <td width="33%" align="center"><img src="photos/08-exploded-enclosure.png" width="280" alt="Exploded CAD assembly showing the faceplate, the button grid and bezel, and the combined chassis and rear skin"><br><sub>Exploded assembly</sub></td>
 <td width="33%" align="center"><img src="photos/09-print-cards.png" width="280" alt="Each printed part shown with its print orientation and nozzle assignment"><br><sub>Print cards</sub></td>
-<td width="33%" align="center"><img src="photos/10-fitment-map.png" width="280" alt="Internal hardware fitment map, with the Z-height of every module inside the chassis"><br><sub>Fitment map</sub></td>
-<td width="33%" align="center"><img src="photos/11-system-architecture.png" width="280" alt="System architecture and wiring overview across the four schematic sections"><br><sub>System architecture</sub></td>
-<td width="33%" align="center"><img src="photos/12-power-charging.png" width="280" alt="Section 1: the LiPo, the MAX17048 fuel gauge, the bq25185 charger with its 5 V boost, and the power rocker wired to the enable pin"><br><sub>Power and charging</sub></td>
-<td width="33%" align="center"><img src="photos/13-mcu-usb.png" width="280" alt="Section 2: the NeoTrellis M4 Express with the internal micro-USB plug carrying USB-C charging and data into the board"><br><sub>MCU and USB data</sub></td>
-<td width="33%" align="center"><img src="photos/14-i2c-bus.png" width="280" alt="Section 3: the shared 400 kHz I2C bus running from the controller to the fuel gauge and on to the OLED"><br><sub>I2C display and gauge</sub></td>
-<td width="33%" align="center"><img src="photos/15-audio-amp.png" width="280" alt="Section 4: the TRS pigtail, the switched 3.5 mm breakout, the passive stereo-to-mono summing network and the class-D amplifier"><br><sub>Audio out and amplifier</sub></td>
-<td width="33%" align="center"><img src="photos/16-emu-overview.png" width="280" alt="The desktop emulator showing the four-track pattern overview"><br><sub>Emulator overview</sub></td>
-<td width="33%" align="center"><img src="photos/17-emu-lead.png" width="280" alt="The emulator's lead sequencer view"><br><sub>Lead sequencer</sub></td>
-<td width="33%" align="center"><img src="photos/18-emu-bass.png" width="280" alt="The emulator's bass view with the on-screen keyboard and root scale"><br><sub>Bass view</sub></td>
-<td width="33%" align="center"><img src="photos/19-emu-drum.png" width="280" alt="The emulator's drum view, showing the per-voice step matrix"><br><sub>Drum step matrix</sub></td>
-<td width="33%" align="center"><img src="photos/20-emu-boot.png" width="280" alt="The emulator's boot splash and sonar sweep"><br><sub>Boot splash</sub></td>
-<td width="33%" align="center"><img src="photos/21-emu-minigame.png" width="280" alt="The ABYSS RUN mini-game running inside the emulator's display panel"><br><sub>ABYSS RUN</sub></td>
-<td width="33%" align="center"><img src="photos/22-oled-overview.png" width="280" alt="The four-track pattern overview as drawn on the 128 by 64 OLED"><br><sub>Track overview</sub></td>
-<td width="33%" align="center"><img src="photos/23-oled-lead.png" width="280" alt="The lead track scene, a submarine sonar display"><br><sub>Lead scene</sub></td>
-<td width="33%" align="center"><img src="photos/24-oled-bass.png" width="280" alt="The bass track scene, an abyssal diver"><br><sub>Bass scene</sub></td>
-<td width="33%" align="center"><img src="photos/25-oled-pad.png" width="280" alt="The pad track scene, a jellyfish reef"><br><sub>Pad scene</sub></td>
-<td width="33%" align="center"><img src="photos/26-oled-drums.png" width="280" alt="The drum track scene, a submarine cockpit"><br><sub>Drum scene</sub></td>
-<td width="33%" align="center"><img src="photos/27-oled-drum-kit.png" width="280" alt="The drum kit browser, listing the hybrid sampled and synthesised kits"><br><sub>Drum kit browser</sub></td>
-<td width="33%" align="center"><img src="photos/28-oled-sound-select.png" width="280" alt="The sound browser, with the 1-bit marine creatures standing in for each engine"><br><sub>Sound browser</sub></td>
-<td width="33%" align="center"><img src="photos/29-oled-fx.png" width="280" alt="The punch-in master effects overlay, with the active effect highlighted"><br><sub>Effects overlay</sub></td>
-<td width="33%" align="center"><img src="photos/30-oled-minigame.png" width="280" alt="ABYSS RUN rendered natively in the OLED framebuffer"><br><sub>ABYSS RUN on the OLED</sub></td>
-<td width="33%" align="center"><img src="photos/31-oled-boot.png" width="280" alt="The boot splash as it appears on the OLED"><br><sub>Boot splash</sub></td>
-<td width="33%" align="center"><img src="photos/32-pelican-case.png" width="280" alt="The marine carrying case around the device, with its TPU rim gasket and cam latches"><br><sub>Carrying case</sub></td>
-<td width="33%" align="center"><img src="photos/33-pelican-exploded.png" width="280" alt="Exploded view of the case: the lower tub, the upper lid and the two cam draw latches"><br><sub>Case parts</sub></td>
-<td width="33%" align="center"><img src="photos/34-pelican-print-cards.png" width="280" alt="The case parts laid out for printing, with their bed orientation"><br><sub>Case print cards</sub></td>
-<td width="33%" align="center"><img src="photos/35-idle-screensaver.gif" width="280" alt="The animated underwater screensaver that runs when the instrument is idle"><br><sub>Idle screensaver</sub></td>
-<td width="33%" align="center"><img src="photos/36-art-angler.png" width="280" alt="The 1-bit anglerfish sprite"><br><sub>Angler</sub></td>
-<td width="33%" align="center"><img src="photos/37-art-clam.png" width="280" alt="The 1-bit clam sprite"><br><sub>Clam</sub></td>
-<td width="33%" align="center"><img src="photos/38-art-cthulu.png" width="280" alt="The 1-bit Cthulhu sprite"><br><sub>Cthulhu</sub></td>
-<td width="33%" align="center"><img src="photos/39-art-jellyfish.png" width="280" alt="The 1-bit jellyfish sprite"><br><sub>Jellyfish</sub></td>
-<td width="33%" align="center"><img src="photos/40-art-manta.png" width="280" alt="The 1-bit manta ray sprite"><br><sub>Manta ray</sub></td>
-<td width="33%" align="center"><img src="photos/41-art-nautilus.png" width="280" alt="The 1-bit nautilus sprite"><br><sub>Nautilus</sub></td>
-<td width="33%" align="center"><img src="photos/42-art-seahorse.png" width="280" alt="The 1-bit seahorse sprite"><br><sub>Seahorse</sub></td>
-<td width="33%" align="center"><img src="photos/43-art-shark.png" width="280" alt="The 1-bit shark sprite"><br><sub>Shark</sub></td>
-<td width="33%" align="center"><img src="photos/44-art-squid.png" width="280" alt="The 1-bit squid sprite"><br><sub>Squid</sub></td>
-<td width="33%" align="center"><img src="photos/45-art-swordfish.png" width="280" alt="The 1-bit swordfish sprite"><br><sub>Swordfish</sub></td>
-<td width="33%" align="center"><img src="photos/46-art-treasure.png" width="280" alt="The 1-bit treasure chest sprite"><br><sub>Treasure</sub></td>
-<td width="33%" align="center"><img src="photos/47-art-turtle.png" width="280" alt="The 1-bit turtle sprite"><br><sub>Turtle</sub></td>
-<td width="33%" align="center"><img src="photos/48-art-crab.png" width="280" alt="The 1-bit crab sprite"><br><sub>Crab</sub></td>
-<td width="33%" align="center"><img src="photos/49-art-dolphin.png" width="280" alt="The 1-bit dolphin sprite"><br><sub>Dolphin</sub></td>
-<td width="33%" align="center"><img src="photos/50-art-moray.png" width="280" alt="The 1-bit moray eel sprite"><br><sub>Moray eel</sub></td>
-<td width="33%" align="center"><img src="photos/51-art-whale.png" width="280" alt="The 1-bit whale sprite"><br><sub>Whale</sub></td>
 </tr>
 <tr>
-<td width="33%" align="center"><img src="photos/01-device-front.jpg" width="280" alt="The assembled DEEP-C seen from the front, showing the yellow faceplate with the DEEP-C lettering and submarine icon, the recessed OLED, the speaker grille and the two four-by-four silicone key grids"><br><sub>The finished faceplate</sub></td>
-<td width="33%" align="center"><img src="photos/02-device-rear.jpg" width="280" alt="The rear of the enclosure, an unbroken yellow skin inside the dark grey perimeter bumper, with the paperclip reset aperture at the lower left"><br><sub>Rear skin</sub></td>
-<td width="33%" align="center"><img src="photos/03-device-top.jpg" width="280" alt="The top edge of the finished unit, carrying the flush 3.5 mm audio jack, the power rocker and the USB-C port"><br><sub>Top edge</sub></td>
-<td width="33%" align="center"><img src="photos/04-interior-modules.jpg" width="280" alt="The enclosure interior with the USB-C charger and boost board, the class-D amplifier, the fuel gauge, the audio jack and the LiPo cell sitting in their printed bays"><br><sub>Internals</sub></td>
-<td width="33%" align="center"><img src="photos/05-interior-fitted.jpg" width="280" alt="The same interior with the OLED on its standoffs and both silicone keypads seated on the controller board, the display running the sonar sweep"><br><sub>Display and keypads fitted</sub></td>
-<td width="33%" align="center"><img src="photos/06-assembled-model.png" width="280" alt="The assembled multi-material 3D model of the enclosure with the yellow faceplate and dark grey chassis"><br><sub>Assembled model</sub></td>
-<td width="33%" align="center"><img src="photos/07-device-mockup.png" width="280" alt="Overall view of the finished device as a CAD render"><br><sub>Device mockup</sub></td>
-<td width="33%" align="center"><img src="photos/08-exploded-enclosure.png" width="280" alt="Exploded CAD assembly showing the faceplate, the button grid and bezel, and the combined chassis and rear skin"><br><sub>Exploded assembly</sub></td>
-<td width="33%" align="center"><img src="photos/09-print-cards.png" width="280" alt="Each printed part shown with its print orientation and nozzle assignment"><br><sub>Print cards</sub></td>
 <td width="33%" align="center"><img src="photos/10-fitment-map.png" width="280" alt="Internal hardware fitment map, with the Z-height of every module inside the chassis"><br><sub>Fitment map</sub></td>
 <td width="33%" align="center"><img src="photos/11-system-architecture.png" width="280" alt="System architecture and wiring overview across the four schematic sections"><br><sub>System architecture</sub></td>
 <td width="33%" align="center"><img src="photos/12-power-charging.png" width="280" alt="Section 1: the LiPo, the MAX17048 fuel gauge, the bq25185 charger with its 5 V boost, and the power rocker wired to the enable pin"><br><sub>Power and charging</sub></td>
-<td width="33%" align="center"><img src="photos/13-mcu-usb.png" width="280" alt="Section 2: the NeoTrellis M4 Express with the internal micro-USB plug carrying USB-C charging and data into the board"><br><sub>MCU and USB data</sub></td>
-<td width="33%" align="center"><img src="photos/14-i2c-bus.png" width="280" alt="Section 3: the shared 400 kHz I2C bus running from the controller to the fuel gauge and on to the OLED"><br><sub>I2C display and gauge</sub></td>
-<td width="33%" align="center"><img src="photos/15-audio-amp.png" width="280" alt="Section 4: the TRS pigtail, the switched 3.5 mm breakout, the passive stereo-to-mono summing network and the class-D amplifier"><br><sub>Audio out and amplifier</sub></td>
-<td width="33%" align="center"><img src="photos/16-emu-overview.png" width="280" alt="The desktop emulator showing the four-track pattern overview"><br><sub>Emulator overview</sub></td>
-<td width="33%" align="center"><img src="photos/17-emu-lead.png" width="280" alt="The emulator's lead sequencer view"><br><sub>Lead sequencer</sub></td>
-<td width="33%" align="center"><img src="photos/18-emu-bass.png" width="280" alt="The emulator's bass view with the on-screen keyboard and root scale"><br><sub>Bass view</sub></td>
-<td width="33%" align="center"><img src="photos/19-emu-drum.png" width="280" alt="The emulator's drum view, showing the per-voice step matrix"><br><sub>Drum step matrix</sub></td>
-<td width="33%" align="center"><img src="photos/20-emu-boot.png" width="280" alt="The emulator's boot splash and sonar sweep"><br><sub>Boot splash</sub></td>
-<td width="33%" align="center"><img src="photos/21-emu-minigame.png" width="280" alt="The ABYSS RUN mini-game running inside the emulator's display panel"><br><sub>ABYSS RUN</sub></td>
-<td width="33%" align="center"><img src="photos/22-oled-overview.png" width="280" alt="The four-track pattern overview as drawn on the 128 by 64 OLED"><br><sub>Track overview</sub></td>
-<td width="33%" align="center"><img src="photos/23-oled-lead.png" width="280" alt="The lead track scene, a submarine sonar display"><br><sub>Lead scene</sub></td>
-<td width="33%" align="center"><img src="photos/24-oled-bass.png" width="280" alt="The bass track scene, an abyssal diver"><br><sub>Bass scene</sub></td>
-<td width="33%" align="center"><img src="photos/25-oled-pad.png" width="280" alt="The pad track scene, a jellyfish reef"><br><sub>Pad scene</sub></td>
-<td width="33%" align="center"><img src="photos/26-oled-drums.png" width="280" alt="The drum track scene, a submarine cockpit"><br><sub>Drum scene</sub></td>
-<td width="33%" align="center"><img src="photos/27-oled-drum-kit.png" width="280" alt="The drum kit browser, listing the hybrid sampled and synthesised kits"><br><sub>Drum kit browser</sub></td>
-<td width="33%" align="center"><img src="photos/28-oled-sound-select.png" width="280" alt="The sound browser, with the 1-bit marine creatures standing in for each engine"><br><sub>Sound browser</sub></td>
-<td width="33%" align="center"><img src="photos/29-oled-fx.png" width="280" alt="The punch-in master effects overlay, with the active effect highlighted"><br><sub>Effects overlay</sub></td>
-<td width="33%" align="center"><img src="photos/30-oled-minigame.png" width="280" alt="ABYSS RUN rendered natively in the OLED framebuffer"><br><sub>ABYSS RUN on the OLED</sub></td>
-<td width="33%" align="center"><img src="photos/31-oled-boot.png" width="280" alt="The boot splash as it appears on the OLED"><br><sub>Boot splash</sub></td>
-<td width="33%" align="center"><img src="photos/32-pelican-case.png" width="280" alt="The marine carrying case around the device, with its TPU rim gasket and cam latches"><br><sub>Carrying case</sub></td>
-<td width="33%" align="center"><img src="photos/33-pelican-exploded.png" width="280" alt="Exploded view of the case: the lower tub, the upper lid and the two cam draw latches"><br><sub>Case parts</sub></td>
-<td width="33%" align="center"><img src="photos/34-pelican-print-cards.png" width="280" alt="The case parts laid out for printing, with their bed orientation"><br><sub>Case print cards</sub></td>
-<td width="33%" align="center"><img src="photos/35-idle-screensaver.gif" width="280" alt="The animated underwater screensaver that runs when the instrument is idle"><br><sub>Idle screensaver</sub></td>
-<td width="33%" align="center"><img src="photos/36-art-angler.png" width="280" alt="The 1-bit anglerfish sprite"><br><sub>Angler</sub></td>
-<td width="33%" align="center"><img src="photos/37-art-clam.png" width="280" alt="The 1-bit clam sprite"><br><sub>Clam</sub></td>
-<td width="33%" align="center"><img src="photos/38-art-cthulu.png" width="280" alt="The 1-bit Cthulhu sprite"><br><sub>Cthulhu</sub></td>
-<td width="33%" align="center"><img src="photos/39-art-jellyfish.png" width="280" alt="The 1-bit jellyfish sprite"><br><sub>Jellyfish</sub></td>
-<td width="33%" align="center"><img src="photos/40-art-manta.png" width="280" alt="The 1-bit manta ray sprite"><br><sub>Manta ray</sub></td>
-<td width="33%" align="center"><img src="photos/41-art-nautilus.png" width="280" alt="The 1-bit nautilus sprite"><br><sub>Nautilus</sub></td>
-<td width="33%" align="center"><img src="photos/42-art-seahorse.png" width="280" alt="The 1-bit seahorse sprite"><br><sub>Seahorse</sub></td>
-<td width="33%" align="center"><img src="photos/43-art-shark.png" width="280" alt="The 1-bit shark sprite"><br><sub>Shark</sub></td>
-<td width="33%" align="center"><img src="photos/44-art-squid.png" width="280" alt="The 1-bit squid sprite"><br><sub>Squid</sub></td>
-<td width="33%" align="center"><img src="photos/45-art-swordfish.png" width="280" alt="The 1-bit swordfish sprite"><br><sub>Swordfish</sub></td>
-<td width="33%" align="center"><img src="photos/46-art-treasure.png" width="280" alt="The 1-bit treasure chest sprite"><br><sub>Treasure</sub></td>
-<td width="33%" align="center"><img src="photos/47-art-turtle.png" width="280" alt="The 1-bit turtle sprite"><br><sub>Turtle</sub></td>
-<td width="33%" align="center"><img src="photos/48-art-crab.png" width="280" alt="The 1-bit crab sprite"><br><sub>Crab</sub></td>
-<td width="33%" align="center"><img src="photos/49-art-dolphin.png" width="280" alt="The 1-bit dolphin sprite"><br><sub>Dolphin</sub></td>
-<td width="33%" align="center"><img src="photos/50-art-moray.png" width="280" alt="The 1-bit moray eel sprite"><br><sub>Moray eel</sub></td>
-<td width="33%" align="center"><img src="photos/51-art-whale.png" width="280" alt="The 1-bit whale sprite"><br><sub>Whale</sub></td>
 </tr>
 <tr>
-<td width="33%" align="center"><img src="photos/01-device-front.jpg" width="280" alt="The assembled DEEP-C seen from the front, showing the yellow faceplate with the DEEP-C lettering and submarine icon, the recessed OLED, the speaker grille and the two four-by-four silicone key grids"><br><sub>The finished faceplate</sub></td>
-<td width="33%" align="center"><img src="photos/02-device-rear.jpg" width="280" alt="The rear of the enclosure, an unbroken yellow skin inside the dark grey perimeter bumper, with the paperclip reset aperture at the lower left"><br><sub>Rear skin</sub></td>
-<td width="33%" align="center"><img src="photos/03-device-top.jpg" width="280" alt="The top edge of the finished unit, carrying the flush 3.5 mm audio jack, the power rocker and the USB-C port"><br><sub>Top edge</sub></td>
-<td width="33%" align="center"><img src="photos/04-interior-modules.jpg" width="280" alt="The enclosure interior with the USB-C charger and boost board, the class-D amplifier, the fuel gauge, the audio jack and the LiPo cell sitting in their printed bays"><br><sub>Internals</sub></td>
-<td width="33%" align="center"><img src="photos/05-interior-fitted.jpg" width="280" alt="The same interior with the OLED on its standoffs and both silicone keypads seated on the controller board, the display running the sonar sweep"><br><sub>Display and keypads fitted</sub></td>
-<td width="33%" align="center"><img src="photos/06-assembled-model.png" width="280" alt="The assembled multi-material 3D model of the enclosure with the yellow faceplate and dark grey chassis"><br><sub>Assembled model</sub></td>
-<td width="33%" align="center"><img src="photos/07-device-mockup.png" width="280" alt="Overall view of the finished device as a CAD render"><br><sub>Device mockup</sub></td>
-<td width="33%" align="center"><img src="photos/08-exploded-enclosure.png" width="280" alt="Exploded CAD assembly showing the faceplate, the button grid and bezel, and the combined chassis and rear skin"><br><sub>Exploded assembly</sub></td>
-<td width="33%" align="center"><img src="photos/09-print-cards.png" width="280" alt="Each printed part shown with its print orientation and nozzle assignment"><br><sub>Print cards</sub></td>
-<td width="33%" align="center"><img src="photos/10-fitment-map.png" width="280" alt="Internal hardware fitment map, with the Z-height of every module inside the chassis"><br><sub>Fitment map</sub></td>
-<td width="33%" align="center"><img src="photos/11-system-architecture.png" width="280" alt="System architecture and wiring overview across the four schematic sections"><br><sub>System architecture</sub></td>
-<td width="33%" align="center"><img src="photos/12-power-charging.png" width="280" alt="Section 1: the LiPo, the MAX17048 fuel gauge, the bq25185 charger with its 5 V boost, and the power rocker wired to the enable pin"><br><sub>Power and charging</sub></td>
 <td width="33%" align="center"><img src="photos/13-mcu-usb.png" width="280" alt="Section 2: the NeoTrellis M4 Express with the internal micro-USB plug carrying USB-C charging and data into the board"><br><sub>MCU and USB data</sub></td>
 <td width="33%" align="center"><img src="photos/14-i2c-bus.png" width="280" alt="Section 3: the shared 400 kHz I2C bus running from the controller to the fuel gauge and on to the OLED"><br><sub>I2C display and gauge</sub></td>
 <td width="33%" align="center"><img src="photos/15-audio-amp.png" width="280" alt="Section 4: the TRS pigtail, the switched 3.5 mm breakout, the passive stereo-to-mono summing network and the class-D amplifier"><br><sub>Audio out and amplifier</sub></td>
-<td width="33%" align="center"><img src="photos/16-emu-overview.png" width="280" alt="The desktop emulator showing the four-track pattern overview"><br><sub>Emulator overview</sub></td>
-<td width="33%" align="center"><img src="photos/17-emu-lead.png" width="280" alt="The emulator's lead sequencer view"><br><sub>Lead sequencer</sub></td>
-<td width="33%" align="center"><img src="photos/18-emu-bass.png" width="280" alt="The emulator's bass view with the on-screen keyboard and root scale"><br><sub>Bass view</sub></td>
-<td width="33%" align="center"><img src="photos/19-emu-drum.png" width="280" alt="The emulator's drum view, showing the per-voice step matrix"><br><sub>Drum step matrix</sub></td>
-<td width="33%" align="center"><img src="photos/20-emu-boot.png" width="280" alt="The emulator's boot splash and sonar sweep"><br><sub>Boot splash</sub></td>
-<td width="33%" align="center"><img src="photos/21-emu-minigame.png" width="280" alt="The ABYSS RUN mini-game running inside the emulator's display panel"><br><sub>ABYSS RUN</sub></td>
-<td width="33%" align="center"><img src="photos/22-oled-overview.png" width="280" alt="The four-track pattern overview as drawn on the 128 by 64 OLED"><br><sub>Track overview</sub></td>
-<td width="33%" align="center"><img src="photos/23-oled-lead.png" width="280" alt="The lead track scene, a submarine sonar display"><br><sub>Lead scene</sub></td>
-<td width="33%" align="center"><img src="photos/24-oled-bass.png" width="280" alt="The bass track scene, an abyssal diver"><br><sub>Bass scene</sub></td>
-<td width="33%" align="center"><img src="photos/25-oled-pad.png" width="280" alt="The pad track scene, a jellyfish reef"><br><sub>Pad scene</sub></td>
-<td width="33%" align="center"><img src="photos/26-oled-drums.png" width="280" alt="The drum track scene, a submarine cockpit"><br><sub>Drum scene</sub></td>
-<td width="33%" align="center"><img src="photos/27-oled-drum-kit.png" width="280" alt="The drum kit browser, listing the hybrid sampled and synthesised kits"><br><sub>Drum kit browser</sub></td>
-<td width="33%" align="center"><img src="photos/28-oled-sound-select.png" width="280" alt="The sound browser, with the 1-bit marine creatures standing in for each engine"><br><sub>Sound browser</sub></td>
-<td width="33%" align="center"><img src="photos/29-oled-fx.png" width="280" alt="The punch-in master effects overlay, with the active effect highlighted"><br><sub>Effects overlay</sub></td>
-<td width="33%" align="center"><img src="photos/30-oled-minigame.png" width="280" alt="ABYSS RUN rendered natively in the OLED framebuffer"><br><sub>ABYSS RUN on the OLED</sub></td>
-<td width="33%" align="center"><img src="photos/31-oled-boot.png" width="280" alt="The boot splash as it appears on the OLED"><br><sub>Boot splash</sub></td>
-<td width="33%" align="center"><img src="photos/32-pelican-case.png" width="280" alt="The marine carrying case around the device, with its TPU rim gasket and cam latches"><br><sub>Carrying case</sub></td>
-<td width="33%" align="center"><img src="photos/33-pelican-exploded.png" width="280" alt="Exploded view of the case: the lower tub, the upper lid and the two cam draw latches"><br><sub>Case parts</sub></td>
-<td width="33%" align="center"><img src="photos/34-pelican-print-cards.png" width="280" alt="The case parts laid out for printing, with their bed orientation"><br><sub>Case print cards</sub></td>
-<td width="33%" align="center"><img src="photos/35-idle-screensaver.gif" width="280" alt="The animated underwater screensaver that runs when the instrument is idle"><br><sub>Idle screensaver</sub></td>
-<td width="33%" align="center"><img src="photos/36-art-angler.png" width="280" alt="The 1-bit anglerfish sprite"><br><sub>Angler</sub></td>
-<td width="33%" align="center"><img src="photos/37-art-clam.png" width="280" alt="The 1-bit clam sprite"><br><sub>Clam</sub></td>
-<td width="33%" align="center"><img src="photos/38-art-cthulu.png" width="280" alt="The 1-bit Cthulhu sprite"><br><sub>Cthulhu</sub></td>
-<td width="33%" align="center"><img src="photos/39-art-jellyfish.png" width="280" alt="The 1-bit jellyfish sprite"><br><sub>Jellyfish</sub></td>
-<td width="33%" align="center"><img src="photos/40-art-manta.png" width="280" alt="The 1-bit manta ray sprite"><br><sub>Manta ray</sub></td>
-<td width="33%" align="center"><img src="photos/41-art-nautilus.png" width="280" alt="The 1-bit nautilus sprite"><br><sub>Nautilus</sub></td>
-<td width="33%" align="center"><img src="photos/42-art-seahorse.png" width="280" alt="The 1-bit seahorse sprite"><br><sub>Seahorse</sub></td>
-<td width="33%" align="center"><img src="photos/43-art-shark.png" width="280" alt="The 1-bit shark sprite"><br><sub>Shark</sub></td>
-<td width="33%" align="center"><img src="photos/44-art-squid.png" width="280" alt="The 1-bit squid sprite"><br><sub>Squid</sub></td>
-<td width="33%" align="center"><img src="photos/45-art-swordfish.png" width="280" alt="The 1-bit swordfish sprite"><br><sub>Swordfish</sub></td>
-<td width="33%" align="center"><img src="photos/46-art-treasure.png" width="280" alt="The 1-bit treasure chest sprite"><br><sub>Treasure</sub></td>
-<td width="33%" align="center"><img src="photos/47-art-turtle.png" width="280" alt="The 1-bit turtle sprite"><br><sub>Turtle</sub></td>
-<td width="33%" align="center"><img src="photos/48-art-crab.png" width="280" alt="The 1-bit crab sprite"><br><sub>Crab</sub></td>
-<td width="33%" align="center"><img src="photos/49-art-dolphin.png" width="280" alt="The 1-bit dolphin sprite"><br><sub>Dolphin</sub></td>
-<td width="33%" align="center"><img src="photos/50-art-moray.png" width="280" alt="The 1-bit moray eel sprite"><br><sub>Moray eel</sub></td>
-<td width="33%" align="center"><img src="photos/51-art-whale.png" width="280" alt="The 1-bit whale sprite"><br><sub>Whale</sub></td>
 </tr>
 <tr>
-<td width="33%" align="center"><img src="photos/01-device-front.jpg" width="280" alt="The assembled DEEP-C seen from the front, showing the yellow faceplate with the DEEP-C lettering and submarine icon, the recessed OLED, the speaker grille and the two four-by-four silicone key grids"><br><sub>The finished faceplate</sub></td>
-<td width="33%" align="center"><img src="photos/02-device-rear.jpg" width="280" alt="The rear of the enclosure, an unbroken yellow skin inside the dark grey perimeter bumper, with the paperclip reset aperture at the lower left"><br><sub>Rear skin</sub></td>
-<td width="33%" align="center"><img src="photos/03-device-top.jpg" width="280" alt="The top edge of the finished unit, carrying the flush 3.5 mm audio jack, the power rocker and the USB-C port"><br><sub>Top edge</sub></td>
-<td width="33%" align="center"><img src="photos/04-interior-modules.jpg" width="280" alt="The enclosure interior with the USB-C charger and boost board, the class-D amplifier, the fuel gauge, the audio jack and the LiPo cell sitting in their printed bays"><br><sub>Internals</sub></td>
-<td width="33%" align="center"><img src="photos/05-interior-fitted.jpg" width="280" alt="The same interior with the OLED on its standoffs and both silicone keypads seated on the controller board, the display running the sonar sweep"><br><sub>Display and keypads fitted</sub></td>
-<td width="33%" align="center"><img src="photos/06-assembled-model.png" width="280" alt="The assembled multi-material 3D model of the enclosure with the yellow faceplate and dark grey chassis"><br><sub>Assembled model</sub></td>
-<td width="33%" align="center"><img src="photos/07-device-mockup.png" width="280" alt="Overall view of the finished device as a CAD render"><br><sub>Device mockup</sub></td>
-<td width="33%" align="center"><img src="photos/08-exploded-enclosure.png" width="280" alt="Exploded CAD assembly showing the faceplate, the button grid and bezel, and the combined chassis and rear skin"><br><sub>Exploded assembly</sub></td>
-<td width="33%" align="center"><img src="photos/09-print-cards.png" width="280" alt="Each printed part shown with its print orientation and nozzle assignment"><br><sub>Print cards</sub></td>
-<td width="33%" align="center"><img src="photos/10-fitment-map.png" width="280" alt="Internal hardware fitment map, with the Z-height of every module inside the chassis"><br><sub>Fitment map</sub></td>
-<td width="33%" align="center"><img src="photos/11-system-architecture.png" width="280" alt="System architecture and wiring overview across the four schematic sections"><br><sub>System architecture</sub></td>
-<td width="33%" align="center"><img src="photos/12-power-charging.png" width="280" alt="Section 1: the LiPo, the MAX17048 fuel gauge, the bq25185 charger with its 5 V boost, and the power rocker wired to the enable pin"><br><sub>Power and charging</sub></td>
-<td width="33%" align="center"><img src="photos/13-mcu-usb.png" width="280" alt="Section 2: the NeoTrellis M4 Express with the internal micro-USB plug carrying USB-C charging and data into the board"><br><sub>MCU and USB data</sub></td>
-<td width="33%" align="center"><img src="photos/14-i2c-bus.png" width="280" alt="Section 3: the shared 400 kHz I2C bus running from the controller to the fuel gauge and on to the OLED"><br><sub>I2C display and gauge</sub></td>
-<td width="33%" align="center"><img src="photos/15-audio-amp.png" width="280" alt="Section 4: the TRS pigtail, the switched 3.5 mm breakout, the passive stereo-to-mono summing network and the class-D amplifier"><br><sub>Audio out and amplifier</sub></td>
 <td width="33%" align="center"><img src="photos/16-emu-overview.png" width="280" alt="The desktop emulator showing the four-track pattern overview"><br><sub>Emulator overview</sub></td>
 <td width="33%" align="center"><img src="photos/17-emu-lead.png" width="280" alt="The emulator's lead sequencer view"><br><sub>Lead sequencer</sub></td>
 <td width="33%" align="center"><img src="photos/18-emu-bass.png" width="280" alt="The emulator's bass view with the on-screen keyboard and root scale"><br><sub>Bass view</sub></td>
-<td width="33%" align="center"><img src="photos/19-emu-drum.png" width="280" alt="The emulator's drum view, showing the per-voice step matrix"><br><sub>Drum step matrix</sub></td>
-<td width="33%" align="center"><img src="photos/20-emu-boot.png" width="280" alt="The emulator's boot splash and sonar sweep"><br><sub>Boot splash</sub></td>
-<td width="33%" align="center"><img src="photos/21-emu-minigame.png" width="280" alt="The ABYSS RUN mini-game running inside the emulator's display panel"><br><sub>ABYSS RUN</sub></td>
-<td width="33%" align="center"><img src="photos/22-oled-overview.png" width="280" alt="The four-track pattern overview as drawn on the 128 by 64 OLED"><br><sub>Track overview</sub></td>
-<td width="33%" align="center"><img src="photos/23-oled-lead.png" width="280" alt="The lead track scene, a submarine sonar display"><br><sub>Lead scene</sub></td>
-<td width="33%" align="center"><img src="photos/24-oled-bass.png" width="280" alt="The bass track scene, an abyssal diver"><br><sub>Bass scene</sub></td>
-<td width="33%" align="center"><img src="photos/25-oled-pad.png" width="280" alt="The pad track scene, a jellyfish reef"><br><sub>Pad scene</sub></td>
-<td width="33%" align="center"><img src="photos/26-oled-drums.png" width="280" alt="The drum track scene, a submarine cockpit"><br><sub>Drum scene</sub></td>
-<td width="33%" align="center"><img src="photos/27-oled-drum-kit.png" width="280" alt="The drum kit browser, listing the hybrid sampled and synthesised kits"><br><sub>Drum kit browser</sub></td>
-<td width="33%" align="center"><img src="photos/28-oled-sound-select.png" width="280" alt="The sound browser, with the 1-bit marine creatures standing in for each engine"><br><sub>Sound browser</sub></td>
-<td width="33%" align="center"><img src="photos/29-oled-fx.png" width="280" alt="The punch-in master effects overlay, with the active effect highlighted"><br><sub>Effects overlay</sub></td>
-<td width="33%" align="center"><img src="photos/30-oled-minigame.png" width="280" alt="ABYSS RUN rendered natively in the OLED framebuffer"><br><sub>ABYSS RUN on the OLED</sub></td>
-<td width="33%" align="center"><img src="photos/31-oled-boot.png" width="280" alt="The boot splash as it appears on the OLED"><br><sub>Boot splash</sub></td>
-<td width="33%" align="center"><img src="photos/32-pelican-case.png" width="280" alt="The marine carrying case around the device, with its TPU rim gasket and cam latches"><br><sub>Carrying case</sub></td>
-<td width="33%" align="center"><img src="photos/33-pelican-exploded.png" width="280" alt="Exploded view of the case: the lower tub, the upper lid and the two cam draw latches"><br><sub>Case parts</sub></td>
-<td width="33%" align="center"><img src="photos/34-pelican-print-cards.png" width="280" alt="The case parts laid out for printing, with their bed orientation"><br><sub>Case print cards</sub></td>
-<td width="33%" align="center"><img src="photos/35-idle-screensaver.gif" width="280" alt="The animated underwater screensaver that runs when the instrument is idle"><br><sub>Idle screensaver</sub></td>
-<td width="33%" align="center"><img src="photos/36-art-angler.png" width="280" alt="The 1-bit anglerfish sprite"><br><sub>Angler</sub></td>
-<td width="33%" align="center"><img src="photos/37-art-clam.png" width="280" alt="The 1-bit clam sprite"><br><sub>Clam</sub></td>
-<td width="33%" align="center"><img src="photos/38-art-cthulu.png" width="280" alt="The 1-bit Cthulhu sprite"><br><sub>Cthulhu</sub></td>
-<td width="33%" align="center"><img src="photos/39-art-jellyfish.png" width="280" alt="The 1-bit jellyfish sprite"><br><sub>Jellyfish</sub></td>
-<td width="33%" align="center"><img src="photos/40-art-manta.png" width="280" alt="The 1-bit manta ray sprite"><br><sub>Manta ray</sub></td>
-<td width="33%" align="center"><img src="photos/41-art-nautilus.png" width="280" alt="The 1-bit nautilus sprite"><br><sub>Nautilus</sub></td>
-<td width="33%" align="center"><img src="photos/42-art-seahorse.png" width="280" alt="The 1-bit seahorse sprite"><br><sub>Seahorse</sub></td>
-<td width="33%" align="center"><img src="photos/43-art-shark.png" width="280" alt="The 1-bit shark sprite"><br><sub>Shark</sub></td>
-<td width="33%" align="center"><img src="photos/44-art-squid.png" width="280" alt="The 1-bit squid sprite"><br><sub>Squid</sub></td>
-<td width="33%" align="center"><img src="photos/45-art-swordfish.png" width="280" alt="The 1-bit swordfish sprite"><br><sub>Swordfish</sub></td>
-<td width="33%" align="center"><img src="photos/46-art-treasure.png" width="280" alt="The 1-bit treasure chest sprite"><br><sub>Treasure</sub></td>
-<td width="33%" align="center"><img src="photos/47-art-turtle.png" width="280" alt="The 1-bit turtle sprite"><br><sub>Turtle</sub></td>
-<td width="33%" align="center"><img src="photos/48-art-crab.png" width="280" alt="The 1-bit crab sprite"><br><sub>Crab</sub></td>
-<td width="33%" align="center"><img src="photos/49-art-dolphin.png" width="280" alt="The 1-bit dolphin sprite"><br><sub>Dolphin</sub></td>
-<td width="33%" align="center"><img src="photos/50-art-moray.png" width="280" alt="The 1-bit moray eel sprite"><br><sub>Moray eel</sub></td>
-<td width="33%" align="center"><img src="photos/51-art-whale.png" width="280" alt="The 1-bit whale sprite"><br><sub>Whale</sub></td>
 </tr>
 <tr>
-<td width="33%" align="center"><img src="photos/01-device-front.jpg" width="280" alt="The assembled DEEP-C seen from the front, showing the yellow faceplate with the DEEP-C lettering and submarine icon, the recessed OLED, the speaker grille and the two four-by-four silicone key grids"><br><sub>The finished faceplate</sub></td>
-<td width="33%" align="center"><img src="photos/02-device-rear.jpg" width="280" alt="The rear of the enclosure, an unbroken yellow skin inside the dark grey perimeter bumper, with the paperclip reset aperture at the lower left"><br><sub>Rear skin</sub></td>
-<td width="33%" align="center"><img src="photos/03-device-top.jpg" width="280" alt="The top edge of the finished unit, carrying the flush 3.5 mm audio jack, the power rocker and the USB-C port"><br><sub>Top edge</sub></td>
-<td width="33%" align="center"><img src="photos/04-interior-modules.jpg" width="280" alt="The enclosure interior with the USB-C charger and boost board, the class-D amplifier, the fuel gauge, the audio jack and the LiPo cell sitting in their printed bays"><br><sub>Internals</sub></td>
-<td width="33%" align="center"><img src="photos/05-interior-fitted.jpg" width="280" alt="The same interior with the OLED on its standoffs and both silicone keypads seated on the controller board, the display running the sonar sweep"><br><sub>Display and keypads fitted</sub></td>
-<td width="33%" align="center"><img src="photos/06-assembled-model.png" width="280" alt="The assembled multi-material 3D model of the enclosure with the yellow faceplate and dark grey chassis"><br><sub>Assembled model</sub></td>
-<td width="33%" align="center"><img src="photos/07-device-mockup.png" width="280" alt="Overall view of the finished device as a CAD render"><br><sub>Device mockup</sub></td>
-<td width="33%" align="center"><img src="photos/08-exploded-enclosure.png" width="280" alt="Exploded CAD assembly showing the faceplate, the button grid and bezel, and the combined chassis and rear skin"><br><sub>Exploded assembly</sub></td>
-<td width="33%" align="center"><img src="photos/09-print-cards.png" width="280" alt="Each printed part shown with its print orientation and nozzle assignment"><br><sub>Print cards</sub></td>
-<td width="33%" align="center"><img src="photos/10-fitment-map.png" width="280" alt="Internal hardware fitment map, with the Z-height of every module inside the chassis"><br><sub>Fitment map</sub></td>
-<td width="33%" align="center"><img src="photos/11-system-architecture.png" width="280" alt="System architecture and wiring overview across the four schematic sections"><br><sub>System architecture</sub></td>
-<td width="33%" align="center"><img src="photos/12-power-charging.png" width="280" alt="Section 1: the LiPo, the MAX17048 fuel gauge, the bq25185 charger with its 5 V boost, and the power rocker wired to the enable pin"><br><sub>Power and charging</sub></td>
-<td width="33%" align="center"><img src="photos/13-mcu-usb.png" width="280" alt="Section 2: the NeoTrellis M4 Express with the internal micro-USB plug carrying USB-C charging and data into the board"><br><sub>MCU and USB data</sub></td>
-<td width="33%" align="center"><img src="photos/14-i2c-bus.png" width="280" alt="Section 3: the shared 400 kHz I2C bus running from the controller to the fuel gauge and on to the OLED"><br><sub>I2C display and gauge</sub></td>
-<td width="33%" align="center"><img src="photos/15-audio-amp.png" width="280" alt="Section 4: the TRS pigtail, the switched 3.5 mm breakout, the passive stereo-to-mono summing network and the class-D amplifier"><br><sub>Audio out and amplifier</sub></td>
-<td width="33%" align="center"><img src="photos/16-emu-overview.png" width="280" alt="The desktop emulator showing the four-track pattern overview"><br><sub>Emulator overview</sub></td>
-<td width="33%" align="center"><img src="photos/17-emu-lead.png" width="280" alt="The emulator's lead sequencer view"><br><sub>Lead sequencer</sub></td>
-<td width="33%" align="center"><img src="photos/18-emu-bass.png" width="280" alt="The emulator's bass view with the on-screen keyboard and root scale"><br><sub>Bass view</sub></td>
 <td width="33%" align="center"><img src="photos/19-emu-drum.png" width="280" alt="The emulator's drum view, showing the per-voice step matrix"><br><sub>Drum step matrix</sub></td>
 <td width="33%" align="center"><img src="photos/20-emu-boot.png" width="280" alt="The emulator's boot splash and sonar sweep"><br><sub>Boot splash</sub></td>
 <td width="33%" align="center"><img src="photos/21-emu-minigame.png" width="280" alt="The ABYSS RUN mini-game running inside the emulator's display panel"><br><sub>ABYSS RUN</sub></td>
-<td width="33%" align="center"><img src="photos/22-oled-overview.png" width="280" alt="The four-track pattern overview as drawn on the 128 by 64 OLED"><br><sub>Track overview</sub></td>
-<td width="33%" align="center"><img src="photos/23-oled-lead.png" width="280" alt="The lead track scene, a submarine sonar display"><br><sub>Lead scene</sub></td>
-<td width="33%" align="center"><img src="photos/24-oled-bass.png" width="280" alt="The bass track scene, an abyssal diver"><br><sub>Bass scene</sub></td>
-<td width="33%" align="center"><img src="photos/25-oled-pad.png" width="280" alt="The pad track scene, a jellyfish reef"><br><sub>Pad scene</sub></td>
-<td width="33%" align="center"><img src="photos/26-oled-drums.png" width="280" alt="The drum track scene, a submarine cockpit"><br><sub>Drum scene</sub></td>
-<td width="33%" align="center"><img src="photos/27-oled-drum-kit.png" width="280" alt="The drum kit browser, listing the hybrid sampled and synthesised kits"><br><sub>Drum kit browser</sub></td>
-<td width="33%" align="center"><img src="photos/28-oled-sound-select.png" width="280" alt="The sound browser, with the 1-bit marine creatures standing in for each engine"><br><sub>Sound browser</sub></td>
-<td width="33%" align="center"><img src="photos/29-oled-fx.png" width="280" alt="The punch-in master effects overlay, with the active effect highlighted"><br><sub>Effects overlay</sub></td>
-<td width="33%" align="center"><img src="photos/30-oled-minigame.png" width="280" alt="ABYSS RUN rendered natively in the OLED framebuffer"><br><sub>ABYSS RUN on the OLED</sub></td>
-<td width="33%" align="center"><img src="photos/31-oled-boot.png" width="280" alt="The boot splash as it appears on the OLED"><br><sub>Boot splash</sub></td>
-<td width="33%" align="center"><img src="photos/32-pelican-case.png" width="280" alt="The marine carrying case around the device, with its TPU rim gasket and cam latches"><br><sub>Carrying case</sub></td>
-<td width="33%" align="center"><img src="photos/33-pelican-exploded.png" width="280" alt="Exploded view of the case: the lower tub, the upper lid and the two cam draw latches"><br><sub>Case parts</sub></td>
-<td width="33%" align="center"><img src="photos/34-pelican-print-cards.png" width="280" alt="The case parts laid out for printing, with their bed orientation"><br><sub>Case print cards</sub></td>
-<td width="33%" align="center"><img src="photos/35-idle-screensaver.gif" width="280" alt="The animated underwater screensaver that runs when the instrument is idle"><br><sub>Idle screensaver</sub></td>
-<td width="33%" align="center"><img src="photos/36-art-angler.png" width="280" alt="The 1-bit anglerfish sprite"><br><sub>Angler</sub></td>
-<td width="33%" align="center"><img src="photos/37-art-clam.png" width="280" alt="The 1-bit clam sprite"><br><sub>Clam</sub></td>
-<td width="33%" align="center"><img src="photos/38-art-cthulu.png" width="280" alt="The 1-bit Cthulhu sprite"><br><sub>Cthulhu</sub></td>
-<td width="33%" align="center"><img src="photos/39-art-jellyfish.png" width="280" alt="The 1-bit jellyfish sprite"><br><sub>Jellyfish</sub></td>
-<td width="33%" align="center"><img src="photos/40-art-manta.png" width="280" alt="The 1-bit manta ray sprite"><br><sub>Manta ray</sub></td>
-<td width="33%" align="center"><img src="photos/41-art-nautilus.png" width="280" alt="The 1-bit nautilus sprite"><br><sub>Nautilus</sub></td>
-<td width="33%" align="center"><img src="photos/42-art-seahorse.png" width="280" alt="The 1-bit seahorse sprite"><br><sub>Seahorse</sub></td>
-<td width="33%" align="center"><img src="photos/43-art-shark.png" width="280" alt="The 1-bit shark sprite"><br><sub>Shark</sub></td>
-<td width="33%" align="center"><img src="photos/44-art-squid.png" width="280" alt="The 1-bit squid sprite"><br><sub>Squid</sub></td>
-<td width="33%" align="center"><img src="photos/45-art-swordfish.png" width="280" alt="The 1-bit swordfish sprite"><br><sub>Swordfish</sub></td>
-<td width="33%" align="center"><img src="photos/46-art-treasure.png" width="280" alt="The 1-bit treasure chest sprite"><br><sub>Treasure</sub></td>
-<td width="33%" align="center"><img src="photos/47-art-turtle.png" width="280" alt="The 1-bit turtle sprite"><br><sub>Turtle</sub></td>
-<td width="33%" align="center"><img src="photos/48-art-crab.png" width="280" alt="The 1-bit crab sprite"><br><sub>Crab</sub></td>
-<td width="33%" align="center"><img src="photos/49-art-dolphin.png" width="280" alt="The 1-bit dolphin sprite"><br><sub>Dolphin</sub></td>
-<td width="33%" align="center"><img src="photos/50-art-moray.png" width="280" alt="The 1-bit moray eel sprite"><br><sub>Moray eel</sub></td>
-<td width="33%" align="center"><img src="photos/51-art-whale.png" width="280" alt="The 1-bit whale sprite"><br><sub>Whale</sub></td>
 </tr>
 <tr>
-<td width="33%" align="center"><img src="photos/01-device-front.jpg" width="280" alt="The assembled DEEP-C seen from the front, showing the yellow faceplate with the DEEP-C lettering and submarine icon, the recessed OLED, the speaker grille and the two four-by-four silicone key grids"><br><sub>The finished faceplate</sub></td>
-<td width="33%" align="center"><img src="photos/02-device-rear.jpg" width="280" alt="The rear of the enclosure, an unbroken yellow skin inside the dark grey perimeter bumper, with the paperclip reset aperture at the lower left"><br><sub>Rear skin</sub></td>
-<td width="33%" align="center"><img src="photos/03-device-top.jpg" width="280" alt="The top edge of the finished unit, carrying the flush 3.5 mm audio jack, the power rocker and the USB-C port"><br><sub>Top edge</sub></td>
-<td width="33%" align="center"><img src="photos/04-interior-modules.jpg" width="280" alt="The enclosure interior with the USB-C charger and boost board, the class-D amplifier, the fuel gauge, the audio jack and the LiPo cell sitting in their printed bays"><br><sub>Internals</sub></td>
-<td width="33%" align="center"><img src="photos/05-interior-fitted.jpg" width="280" alt="The same interior with the OLED on its standoffs and both silicone keypads seated on the controller board, the display running the sonar sweep"><br><sub>Display and keypads fitted</sub></td>
-<td width="33%" align="center"><img src="photos/06-assembled-model.png" width="280" alt="The assembled multi-material 3D model of the enclosure with the yellow faceplate and dark grey chassis"><br><sub>Assembled model</sub></td>
-<td width="33%" align="center"><img src="photos/07-device-mockup.png" width="280" alt="Overall view of the finished device as a CAD render"><br><sub>Device mockup</sub></td>
-<td width="33%" align="center"><img src="photos/08-exploded-enclosure.png" width="280" alt="Exploded CAD assembly showing the faceplate, the button grid and bezel, and the combined chassis and rear skin"><br><sub>Exploded assembly</sub></td>
-<td width="33%" align="center"><img src="photos/09-print-cards.png" width="280" alt="Each printed part shown with its print orientation and nozzle assignment"><br><sub>Print cards</sub></td>
-<td width="33%" align="center"><img src="photos/10-fitment-map.png" width="280" alt="Internal hardware fitment map, with the Z-height of every module inside the chassis"><br><sub>Fitment map</sub></td>
-<td width="33%" align="center"><img src="photos/11-system-architecture.png" width="280" alt="System architecture and wiring overview across the four schematic sections"><br><sub>System architecture</sub></td>
-<td width="33%" align="center"><img src="photos/12-power-charging.png" width="280" alt="Section 1: the LiPo, the MAX17048 fuel gauge, the bq25185 charger with its 5 V boost, and the power rocker wired to the enable pin"><br><sub>Power and charging</sub></td>
-<td width="33%" align="center"><img src="photos/13-mcu-usb.png" width="280" alt="Section 2: the NeoTrellis M4 Express with the internal micro-USB plug carrying USB-C charging and data into the board"><br><sub>MCU and USB data</sub></td>
-<td width="33%" align="center"><img src="photos/14-i2c-bus.png" width="280" alt="Section 3: the shared 400 kHz I2C bus running from the controller to the fuel gauge and on to the OLED"><br><sub>I2C display and gauge</sub></td>
-<td width="33%" align="center"><img src="photos/15-audio-amp.png" width="280" alt="Section 4: the TRS pigtail, the switched 3.5 mm breakout, the passive stereo-to-mono summing network and the class-D amplifier"><br><sub>Audio out and amplifier</sub></td>
-<td width="33%" align="center"><img src="photos/16-emu-overview.png" width="280" alt="The desktop emulator showing the four-track pattern overview"><br><sub>Emulator overview</sub></td>
-<td width="33%" align="center"><img src="photos/17-emu-lead.png" width="280" alt="The emulator's lead sequencer view"><br><sub>Lead sequencer</sub></td>
-<td width="33%" align="center"><img src="photos/18-emu-bass.png" width="280" alt="The emulator's bass view with the on-screen keyboard and root scale"><br><sub>Bass view</sub></td>
-<td width="33%" align="center"><img src="photos/19-emu-drum.png" width="280" alt="The emulator's drum view, showing the per-voice step matrix"><br><sub>Drum step matrix</sub></td>
-<td width="33%" align="center"><img src="photos/20-emu-boot.png" width="280" alt="The emulator's boot splash and sonar sweep"><br><sub>Boot splash</sub></td>
-<td width="33%" align="center"><img src="photos/21-emu-minigame.png" width="280" alt="The ABYSS RUN mini-game running inside the emulator's display panel"><br><sub>ABYSS RUN</sub></td>
 <td width="33%" align="center"><img src="photos/22-oled-overview.png" width="280" alt="The four-track pattern overview as drawn on the 128 by 64 OLED"><br><sub>Track overview</sub></td>
 <td width="33%" align="center"><img src="photos/23-oled-lead.png" width="280" alt="The lead track scene, a submarine sonar display"><br><sub>Lead scene</sub></td>
 <td width="33%" align="center"><img src="photos/24-oled-bass.png" width="280" alt="The bass track scene, an abyssal diver"><br><sub>Bass scene</sub></td>
-<td width="33%" align="center"><img src="photos/25-oled-pad.png" width="280" alt="The pad track scene, a jellyfish reef"><br><sub>Pad scene</sub></td>
-<td width="33%" align="center"><img src="photos/26-oled-drums.png" width="280" alt="The drum track scene, a submarine cockpit"><br><sub>Drum scene</sub></td>
-<td width="33%" align="center"><img src="photos/27-oled-drum-kit.png" width="280" alt="The drum kit browser, listing the hybrid sampled and synthesised kits"><br><sub>Drum kit browser</sub></td>
-<td width="33%" align="center"><img src="photos/28-oled-sound-select.png" width="280" alt="The sound browser, with the 1-bit marine creatures standing in for each engine"><br><sub>Sound browser</sub></td>
-<td width="33%" align="center"><img src="photos/29-oled-fx.png" width="280" alt="The punch-in master effects overlay, with the active effect highlighted"><br><sub>Effects overlay</sub></td>
-<td width="33%" align="center"><img src="photos/30-oled-minigame.png" width="280" alt="ABYSS RUN rendered natively in the OLED framebuffer"><br><sub>ABYSS RUN on the OLED</sub></td>
-<td width="33%" align="center"><img src="photos/31-oled-boot.png" width="280" alt="The boot splash as it appears on the OLED"><br><sub>Boot splash</sub></td>
-<td width="33%" align="center"><img src="photos/32-pelican-case.png" width="280" alt="The marine carrying case around the device, with its TPU rim gasket and cam latches"><br><sub>Carrying case</sub></td>
-<td width="33%" align="center"><img src="photos/33-pelican-exploded.png" width="280" alt="Exploded view of the case: the lower tub, the upper lid and the two cam draw latches"><br><sub>Case parts</sub></td>
-<td width="33%" align="center"><img src="photos/34-pelican-print-cards.png" width="280" alt="The case parts laid out for printing, with their bed orientation"><br><sub>Case print cards</sub></td>
-<td width="33%" align="center"><img src="photos/35-idle-screensaver.gif" width="280" alt="The animated underwater screensaver that runs when the instrument is idle"><br><sub>Idle screensaver</sub></td>
-<td width="33%" align="center"><img src="photos/36-art-angler.png" width="280" alt="The 1-bit anglerfish sprite"><br><sub>Angler</sub></td>
-<td width="33%" align="center"><img src="photos/37-art-clam.png" width="280" alt="The 1-bit clam sprite"><br><sub>Clam</sub></td>
-<td width="33%" align="center"><img src="photos/38-art-cthulu.png" width="280" alt="The 1-bit Cthulhu sprite"><br><sub>Cthulhu</sub></td>
-<td width="33%" align="center"><img src="photos/39-art-jellyfish.png" width="280" alt="The 1-bit jellyfish sprite"><br><sub>Jellyfish</sub></td>
-<td width="33%" align="center"><img src="photos/40-art-manta.png" width="280" alt="The 1-bit manta ray sprite"><br><sub>Manta ray</sub></td>
-<td width="33%" align="center"><img src="photos/41-art-nautilus.png" width="280" alt="The 1-bit nautilus sprite"><br><sub>Nautilus</sub></td>
-<td width="33%" align="center"><img src="photos/42-art-seahorse.png" width="280" alt="The 1-bit seahorse sprite"><br><sub>Seahorse</sub></td>
-<td width="33%" align="center"><img src="photos/43-art-shark.png" width="280" alt="The 1-bit shark sprite"><br><sub>Shark</sub></td>
-<td width="33%" align="center"><img src="photos/44-art-squid.png" width="280" alt="The 1-bit squid sprite"><br><sub>Squid</sub></td>
-<td width="33%" align="center"><img src="photos/45-art-swordfish.png" width="280" alt="The 1-bit swordfish sprite"><br><sub>Swordfish</sub></td>
-<td width="33%" align="center"><img src="photos/46-art-treasure.png" width="280" alt="The 1-bit treasure chest sprite"><br><sub>Treasure</sub></td>
-<td width="33%" align="center"><img src="photos/47-art-turtle.png" width="280" alt="The 1-bit turtle sprite"><br><sub>Turtle</sub></td>
-<td width="33%" align="center"><img src="photos/48-art-crab.png" width="280" alt="The 1-bit crab sprite"><br><sub>Crab</sub></td>
-<td width="33%" align="center"><img src="photos/49-art-dolphin.png" width="280" alt="The 1-bit dolphin sprite"><br><sub>Dolphin</sub></td>
-<td width="33%" align="center"><img src="photos/50-art-moray.png" width="280" alt="The 1-bit moray eel sprite"><br><sub>Moray eel</sub></td>
-<td width="33%" align="center"><img src="photos/51-art-whale.png" width="280" alt="The 1-bit whale sprite"><br><sub>Whale</sub></td>
 </tr>
 <tr>
-<td width="33%" align="center"><img src="photos/01-device-front.jpg" width="280" alt="The assembled DEEP-C seen from the front, showing the yellow faceplate with the DEEP-C lettering and submarine icon, the recessed OLED, the speaker grille and the two four-by-four silicone key grids"><br><sub>The finished faceplate</sub></td>
-<td width="33%" align="center"><img src="photos/02-device-rear.jpg" width="280" alt="The rear of the enclosure, an unbroken yellow skin inside the dark grey perimeter bumper, with the paperclip reset aperture at the lower left"><br><sub>Rear skin</sub></td>
-<td width="33%" align="center"><img src="photos/03-device-top.jpg" width="280" alt="The top edge of the finished unit, carrying the flush 3.5 mm audio jack, the power rocker and the USB-C port"><br><sub>Top edge</sub></td>
-<td width="33%" align="center"><img src="photos/04-interior-modules.jpg" width="280" alt="The enclosure interior with the USB-C charger and boost board, the class-D amplifier, the fuel gauge, the audio jack and the LiPo cell sitting in their printed bays"><br><sub>Internals</sub></td>
-<td width="33%" align="center"><img src="photos/05-interior-fitted.jpg" width="280" alt="The same interior with the OLED on its standoffs and both silicone keypads seated on the controller board, the display running the sonar sweep"><br><sub>Display and keypads fitted</sub></td>
-<td width="33%" align="center"><img src="photos/06-assembled-model.png" width="280" alt="The assembled multi-material 3D model of the enclosure with the yellow faceplate and dark grey chassis"><br><sub>Assembled model</sub></td>
-<td width="33%" align="center"><img src="photos/07-device-mockup.png" width="280" alt="Overall view of the finished device as a CAD render"><br><sub>Device mockup</sub></td>
-<td width="33%" align="center"><img src="photos/08-exploded-enclosure.png" width="280" alt="Exploded CAD assembly showing the faceplate, the button grid and bezel, and the combined chassis and rear skin"><br><sub>Exploded assembly</sub></td>
-<td width="33%" align="center"><img src="photos/09-print-cards.png" width="280" alt="Each printed part shown with its print orientation and nozzle assignment"><br><sub>Print cards</sub></td>
-<td width="33%" align="center"><img src="photos/10-fitment-map.png" width="280" alt="Internal hardware fitment map, with the Z-height of every module inside the chassis"><br><sub>Fitment map</sub></td>
-<td width="33%" align="center"><img src="photos/11-system-architecture.png" width="280" alt="System architecture and wiring overview across the four schematic sections"><br><sub>System architecture</sub></td>
-<td width="33%" align="center"><img src="photos/12-power-charging.png" width="280" alt="Section 1: the LiPo, the MAX17048 fuel gauge, the bq25185 charger with its 5 V boost, and the power rocker wired to the enable pin"><br><sub>Power and charging</sub></td>
-<td width="33%" align="center"><img src="photos/13-mcu-usb.png" width="280" alt="Section 2: the NeoTrellis M4 Express with the internal micro-USB plug carrying USB-C charging and data into the board"><br><sub>MCU and USB data</sub></td>
-<td width="33%" align="center"><img src="photos/14-i2c-bus.png" width="280" alt="Section 3: the shared 400 kHz I2C bus running from the controller to the fuel gauge and on to the OLED"><br><sub>I2C display and gauge</sub></td>
-<td width="33%" align="center"><img src="photos/15-audio-amp.png" width="280" alt="Section 4: the TRS pigtail, the switched 3.5 mm breakout, the passive stereo-to-mono summing network and the class-D amplifier"><br><sub>Audio out and amplifier</sub></td>
-<td width="33%" align="center"><img src="photos/16-emu-overview.png" width="280" alt="The desktop emulator showing the four-track pattern overview"><br><sub>Emulator overview</sub></td>
-<td width="33%" align="center"><img src="photos/17-emu-lead.png" width="280" alt="The emulator's lead sequencer view"><br><sub>Lead sequencer</sub></td>
-<td width="33%" align="center"><img src="photos/18-emu-bass.png" width="280" alt="The emulator's bass view with the on-screen keyboard and root scale"><br><sub>Bass view</sub></td>
-<td width="33%" align="center"><img src="photos/19-emu-drum.png" width="280" alt="The emulator's drum view, showing the per-voice step matrix"><br><sub>Drum step matrix</sub></td>
-<td width="33%" align="center"><img src="photos/20-emu-boot.png" width="280" alt="The emulator's boot splash and sonar sweep"><br><sub>Boot splash</sub></td>
-<td width="33%" align="center"><img src="photos/21-emu-minigame.png" width="280" alt="The ABYSS RUN mini-game running inside the emulator's display panel"><br><sub>ABYSS RUN</sub></td>
-<td width="33%" align="center"><img src="photos/22-oled-overview.png" width="280" alt="The four-track pattern overview as drawn on the 128 by 64 OLED"><br><sub>Track overview</sub></td>
-<td width="33%" align="center"><img src="photos/23-oled-lead.png" width="280" alt="The lead track scene, a submarine sonar display"><br><sub>Lead scene</sub></td>
-<td width="33%" align="center"><img src="photos/24-oled-bass.png" width="280" alt="The bass track scene, an abyssal diver"><br><sub>Bass scene</sub></td>
 <td width="33%" align="center"><img src="photos/25-oled-pad.png" width="280" alt="The pad track scene, a jellyfish reef"><br><sub>Pad scene</sub></td>
 <td width="33%" align="center"><img src="photos/26-oled-drums.png" width="280" alt="The drum track scene, a submarine cockpit"><br><sub>Drum scene</sub></td>
 <td width="33%" align="center"><img src="photos/27-oled-drum-kit.png" width="280" alt="The drum kit browser, listing the hybrid sampled and synthesised kits"><br><sub>Drum kit browser</sub></td>
-<td width="33%" align="center"><img src="photos/28-oled-sound-select.png" width="280" alt="The sound browser, with the 1-bit marine creatures standing in for each engine"><br><sub>Sound browser</sub></td>
-<td width="33%" align="center"><img src="photos/29-oled-fx.png" width="280" alt="The punch-in master effects overlay, with the active effect highlighted"><br><sub>Effects overlay</sub></td>
-<td width="33%" align="center"><img src="photos/30-oled-minigame.png" width="280" alt="ABYSS RUN rendered natively in the OLED framebuffer"><br><sub>ABYSS RUN on the OLED</sub></td>
-<td width="33%" align="center"><img src="photos/31-oled-boot.png" width="280" alt="The boot splash as it appears on the OLED"><br><sub>Boot splash</sub></td>
-<td width="33%" align="center"><img src="photos/32-pelican-case.png" width="280" alt="The marine carrying case around the device, with its TPU rim gasket and cam latches"><br><sub>Carrying case</sub></td>
-<td width="33%" align="center"><img src="photos/33-pelican-exploded.png" width="280" alt="Exploded view of the case: the lower tub, the upper lid and the two cam draw latches"><br><sub>Case parts</sub></td>
-<td width="33%" align="center"><img src="photos/34-pelican-print-cards.png" width="280" alt="The case parts laid out for printing, with their bed orientation"><br><sub>Case print cards</sub></td>
-<td width="33%" align="center"><img src="photos/35-idle-screensaver.gif" width="280" alt="The animated underwater screensaver that runs when the instrument is idle"><br><sub>Idle screensaver</sub></td>
-<td width="33%" align="center"><img src="photos/36-art-angler.png" width="280" alt="The 1-bit anglerfish sprite"><br><sub>Angler</sub></td>
-<td width="33%" align="center"><img src="photos/37-art-clam.png" width="280" alt="The 1-bit clam sprite"><br><sub>Clam</sub></td>
-<td width="33%" align="center"><img src="photos/38-art-cthulu.png" width="280" alt="The 1-bit Cthulhu sprite"><br><sub>Cthulhu</sub></td>
-<td width="33%" align="center"><img src="photos/39-art-jellyfish.png" width="280" alt="The 1-bit jellyfish sprite"><br><sub>Jellyfish</sub></td>
-<td width="33%" align="center"><img src="photos/40-art-manta.png" width="280" alt="The 1-bit manta ray sprite"><br><sub>Manta ray</sub></td>
-<td width="33%" align="center"><img src="photos/41-art-nautilus.png" width="280" alt="The 1-bit nautilus sprite"><br><sub>Nautilus</sub></td>
-<td width="33%" align="center"><img src="photos/42-art-seahorse.png" width="280" alt="The 1-bit seahorse sprite"><br><sub>Seahorse</sub></td>
-<td width="33%" align="center"><img src="photos/43-art-shark.png" width="280" alt="The 1-bit shark sprite"><br><sub>Shark</sub></td>
-<td width="33%" align="center"><img src="photos/44-art-squid.png" width="280" alt="The 1-bit squid sprite"><br><sub>Squid</sub></td>
-<td width="33%" align="center"><img src="photos/45-art-swordfish.png" width="280" alt="The 1-bit swordfish sprite"><br><sub>Swordfish</sub></td>
-<td width="33%" align="center"><img src="photos/46-art-treasure.png" width="280" alt="The 1-bit treasure chest sprite"><br><sub>Treasure</sub></td>
-<td width="33%" align="center"><img src="photos/47-art-turtle.png" width="280" alt="The 1-bit turtle sprite"><br><sub>Turtle</sub></td>
-<td width="33%" align="center"><img src="photos/48-art-crab.png" width="280" alt="The 1-bit crab sprite"><br><sub>Crab</sub></td>
-<td width="33%" align="center"><img src="photos/49-art-dolphin.png" width="280" alt="The 1-bit dolphin sprite"><br><sub>Dolphin</sub></td>
-<td width="33%" align="center"><img src="photos/50-art-moray.png" width="280" alt="The 1-bit moray eel sprite"><br><sub>Moray eel</sub></td>
-<td width="33%" align="center"><img src="photos/51-art-whale.png" width="280" alt="The 1-bit whale sprite"><br><sub>Whale</sub></td>
 </tr>
 <tr>
-<td width="33%" align="center"><img src="photos/01-device-front.jpg" width="280" alt="The assembled DEEP-C seen from the front, showing the yellow faceplate with the DEEP-C lettering and submarine icon, the recessed OLED, the speaker grille and the two four-by-four silicone key grids"><br><sub>The finished faceplate</sub></td>
-<td width="33%" align="center"><img src="photos/02-device-rear.jpg" width="280" alt="The rear of the enclosure, an unbroken yellow skin inside the dark grey perimeter bumper, with the paperclip reset aperture at the lower left"><br><sub>Rear skin</sub></td>
-<td width="33%" align="center"><img src="photos/03-device-top.jpg" width="280" alt="The top edge of the finished unit, carrying the flush 3.5 mm audio jack, the power rocker and the USB-C port"><br><sub>Top edge</sub></td>
-<td width="33%" align="center"><img src="photos/04-interior-modules.jpg" width="280" alt="The enclosure interior with the USB-C charger and boost board, the class-D amplifier, the fuel gauge, the audio jack and the LiPo cell sitting in their printed bays"><br><sub>Internals</sub></td>
-<td width="33%" align="center"><img src="photos/05-interior-fitted.jpg" width="280" alt="The same interior with the OLED on its standoffs and both silicone keypads seated on the controller board, the display running the sonar sweep"><br><sub>Display and keypads fitted</sub></td>
-<td width="33%" align="center"><img src="photos/06-assembled-model.png" width="280" alt="The assembled multi-material 3D model of the enclosure with the yellow faceplate and dark grey chassis"><br><sub>Assembled model</sub></td>
-<td width="33%" align="center"><img src="photos/07-device-mockup.png" width="280" alt="Overall view of the finished device as a CAD render"><br><sub>Device mockup</sub></td>
-<td width="33%" align="center"><img src="photos/08-exploded-enclosure.png" width="280" alt="Exploded CAD assembly showing the faceplate, the button grid and bezel, and the combined chassis and rear skin"><br><sub>Exploded assembly</sub></td>
-<td width="33%" align="center"><img src="photos/09-print-cards.png" width="280" alt="Each printed part shown with its print orientation and nozzle assignment"><br><sub>Print cards</sub></td>
-<td width="33%" align="center"><img src="photos/10-fitment-map.png" width="280" alt="Internal hardware fitment map, with the Z-height of every module inside the chassis"><br><sub>Fitment map</sub></td>
-<td width="33%" align="center"><img src="photos/11-system-architecture.png" width="280" alt="System architecture and wiring overview across the four schematic sections"><br><sub>System architecture</sub></td>
-<td width="33%" align="center"><img src="photos/12-power-charging.png" width="280" alt="Section 1: the LiPo, the MAX17048 fuel gauge, the bq25185 charger with its 5 V boost, and the power rocker wired to the enable pin"><br><sub>Power and charging</sub></td>
-<td width="33%" align="center"><img src="photos/13-mcu-usb.png" width="280" alt="Section 2: the NeoTrellis M4 Express with the internal micro-USB plug carrying USB-C charging and data into the board"><br><sub>MCU and USB data</sub></td>
-<td width="33%" align="center"><img src="photos/14-i2c-bus.png" width="280" alt="Section 3: the shared 400 kHz I2C bus running from the controller to the fuel gauge and on to the OLED"><br><sub>I2C display and gauge</sub></td>
-<td width="33%" align="center"><img src="photos/15-audio-amp.png" width="280" alt="Section 4: the TRS pigtail, the switched 3.5 mm breakout, the passive stereo-to-mono summing network and the class-D amplifier"><br><sub>Audio out and amplifier</sub></td>
-<td width="33%" align="center"><img src="photos/16-emu-overview.png" width="280" alt="The desktop emulator showing the four-track pattern overview"><br><sub>Emulator overview</sub></td>
-<td width="33%" align="center"><img src="photos/17-emu-lead.png" width="280" alt="The emulator's lead sequencer view"><br><sub>Lead sequencer</sub></td>
-<td width="33%" align="center"><img src="photos/18-emu-bass.png" width="280" alt="The emulator's bass view with the on-screen keyboard and root scale"><br><sub>Bass view</sub></td>
-<td width="33%" align="center"><img src="photos/19-emu-drum.png" width="280" alt="The emulator's drum view, showing the per-voice step matrix"><br><sub>Drum step matrix</sub></td>
-<td width="33%" align="center"><img src="photos/20-emu-boot.png" width="280" alt="The emulator's boot splash and sonar sweep"><br><sub>Boot splash</sub></td>
-<td width="33%" align="center"><img src="photos/21-emu-minigame.png" width="280" alt="The ABYSS RUN mini-game running inside the emulator's display panel"><br><sub>ABYSS RUN</sub></td>
-<td width="33%" align="center"><img src="photos/22-oled-overview.png" width="280" alt="The four-track pattern overview as drawn on the 128 by 64 OLED"><br><sub>Track overview</sub></td>
-<td width="33%" align="center"><img src="photos/23-oled-lead.png" width="280" alt="The lead track scene, a submarine sonar display"><br><sub>Lead scene</sub></td>
-<td width="33%" align="center"><img src="photos/24-oled-bass.png" width="280" alt="The bass track scene, an abyssal diver"><br><sub>Bass scene</sub></td>
-<td width="33%" align="center"><img src="photos/25-oled-pad.png" width="280" alt="The pad track scene, a jellyfish reef"><br><sub>Pad scene</sub></td>
-<td width="33%" align="center"><img src="photos/26-oled-drums.png" width="280" alt="The drum track scene, a submarine cockpit"><br><sub>Drum scene</sub></td>
-<td width="33%" align="center"><img src="photos/27-oled-drum-kit.png" width="280" alt="The drum kit browser, listing the hybrid sampled and synthesised kits"><br><sub>Drum kit browser</sub></td>
 <td width="33%" align="center"><img src="photos/28-oled-sound-select.png" width="280" alt="The sound browser, with the 1-bit marine creatures standing in for each engine"><br><sub>Sound browser</sub></td>
 <td width="33%" align="center"><img src="photos/29-oled-fx.png" width="280" alt="The punch-in master effects overlay, with the active effect highlighted"><br><sub>Effects overlay</sub></td>
 <td width="33%" align="center"><img src="photos/30-oled-minigame.png" width="280" alt="ABYSS RUN rendered natively in the OLED framebuffer"><br><sub>ABYSS RUN on the OLED</sub></td>
-<td width="33%" align="center"><img src="photos/31-oled-boot.png" width="280" alt="The boot splash as it appears on the OLED"><br><sub>Boot splash</sub></td>
-<td width="33%" align="center"><img src="photos/32-pelican-case.png" width="280" alt="The marine carrying case around the device, with its TPU rim gasket and cam latches"><br><sub>Carrying case</sub></td>
-<td width="33%" align="center"><img src="photos/33-pelican-exploded.png" width="280" alt="Exploded view of the case: the lower tub, the upper lid and the two cam draw latches"><br><sub>Case parts</sub></td>
-<td width="33%" align="center"><img src="photos/34-pelican-print-cards.png" width="280" alt="The case parts laid out for printing, with their bed orientation"><br><sub>Case print cards</sub></td>
-<td width="33%" align="center"><img src="photos/35-idle-screensaver.gif" width="280" alt="The animated underwater screensaver that runs when the instrument is idle"><br><sub>Idle screensaver</sub></td>
-<td width="33%" align="center"><img src="photos/36-art-angler.png" width="280" alt="The 1-bit anglerfish sprite"><br><sub>Angler</sub></td>
-<td width="33%" align="center"><img src="photos/37-art-clam.png" width="280" alt="The 1-bit clam sprite"><br><sub>Clam</sub></td>
-<td width="33%" align="center"><img src="photos/38-art-cthulu.png" width="280" alt="The 1-bit Cthulhu sprite"><br><sub>Cthulhu</sub></td>
-<td width="33%" align="center"><img src="photos/39-art-jellyfish.png" width="280" alt="The 1-bit jellyfish sprite"><br><sub>Jellyfish</sub></td>
-<td width="33%" align="center"><img src="photos/40-art-manta.png" width="280" alt="The 1-bit manta ray sprite"><br><sub>Manta ray</sub></td>
-<td width="33%" align="center"><img src="photos/41-art-nautilus.png" width="280" alt="The 1-bit nautilus sprite"><br><sub>Nautilus</sub></td>
-<td width="33%" align="center"><img src="photos/42-art-seahorse.png" width="280" alt="The 1-bit seahorse sprite"><br><sub>Seahorse</sub></td>
-<td width="33%" align="center"><img src="photos/43-art-shark.png" width="280" alt="The 1-bit shark sprite"><br><sub>Shark</sub></td>
-<td width="33%" align="center"><img src="photos/44-art-squid.png" width="280" alt="The 1-bit squid sprite"><br><sub>Squid</sub></td>
-<td width="33%" align="center"><img src="photos/45-art-swordfish.png" width="280" alt="The 1-bit swordfish sprite"><br><sub>Swordfish</sub></td>
-<td width="33%" align="center"><img src="photos/46-art-treasure.png" width="280" alt="The 1-bit treasure chest sprite"><br><sub>Treasure</sub></td>
-<td width="33%" align="center"><img src="photos/47-art-turtle.png" width="280" alt="The 1-bit turtle sprite"><br><sub>Turtle</sub></td>
-<td width="33%" align="center"><img src="photos/48-art-crab.png" width="280" alt="The 1-bit crab sprite"><br><sub>Crab</sub></td>
-<td width="33%" align="center"><img src="photos/49-art-dolphin.png" width="280" alt="The 1-bit dolphin sprite"><br><sub>Dolphin</sub></td>
-<td width="33%" align="center"><img src="photos/50-art-moray.png" width="280" alt="The 1-bit moray eel sprite"><br><sub>Moray eel</sub></td>
-<td width="33%" align="center"><img src="photos/51-art-whale.png" width="280" alt="The 1-bit whale sprite"><br><sub>Whale</sub></td>
 </tr>
 <tr>
-<td width="33%" align="center"><img src="photos/01-device-front.jpg" width="280" alt="The assembled DEEP-C seen from the front, showing the yellow faceplate with the DEEP-C lettering and submarine icon, the recessed OLED, the speaker grille and the two four-by-four silicone key grids"><br><sub>The finished faceplate</sub></td>
-<td width="33%" align="center"><img src="photos/02-device-rear.jpg" width="280" alt="The rear of the enclosure, an unbroken yellow skin inside the dark grey perimeter bumper, with the paperclip reset aperture at the lower left"><br><sub>Rear skin</sub></td>
-<td width="33%" align="center"><img src="photos/03-device-top.jpg" width="280" alt="The top edge of the finished unit, carrying the flush 3.5 mm audio jack, the power rocker and the USB-C port"><br><sub>Top edge</sub></td>
-<td width="33%" align="center"><img src="photos/04-interior-modules.jpg" width="280" alt="The enclosure interior with the USB-C charger and boost board, the class-D amplifier, the fuel gauge, the audio jack and the LiPo cell sitting in their printed bays"><br><sub>Internals</sub></td>
-<td width="33%" align="center"><img src="photos/05-interior-fitted.jpg" width="280" alt="The same interior with the OLED on its standoffs and both silicone keypads seated on the controller board, the display running the sonar sweep"><br><sub>Display and keypads fitted</sub></td>
-<td width="33%" align="center"><img src="photos/06-assembled-model.png" width="280" alt="The assembled multi-material 3D model of the enclosure with the yellow faceplate and dark grey chassis"><br><sub>Assembled model</sub></td>
-<td width="33%" align="center"><img src="photos/07-device-mockup.png" width="280" alt="Overall view of the finished device as a CAD render"><br><sub>Device mockup</sub></td>
-<td width="33%" align="center"><img src="photos/08-exploded-enclosure.png" width="280" alt="Exploded CAD assembly showing the faceplate, the button grid and bezel, and the combined chassis and rear skin"><br><sub>Exploded assembly</sub></td>
-<td width="33%" align="center"><img src="photos/09-print-cards.png" width="280" alt="Each printed part shown with its print orientation and nozzle assignment"><br><sub>Print cards</sub></td>
-<td width="33%" align="center"><img src="photos/10-fitment-map.png" width="280" alt="Internal hardware fitment map, with the Z-height of every module inside the chassis"><br><sub>Fitment map</sub></td>
-<td width="33%" align="center"><img src="photos/11-system-architecture.png" width="280" alt="System architecture and wiring overview across the four schematic sections"><br><sub>System architecture</sub></td>
-<td width="33%" align="center"><img src="photos/12-power-charging.png" width="280" alt="Section 1: the LiPo, the MAX17048 fuel gauge, the bq25185 charger with its 5 V boost, and the power rocker wired to the enable pin"><br><sub>Power and charging</sub></td>
-<td width="33%" align="center"><img src="photos/13-mcu-usb.png" width="280" alt="Section 2: the NeoTrellis M4 Express with the internal micro-USB plug carrying USB-C charging and data into the board"><br><sub>MCU and USB data</sub></td>
-<td width="33%" align="center"><img src="photos/14-i2c-bus.png" width="280" alt="Section 3: the shared 400 kHz I2C bus running from the controller to the fuel gauge and on to the OLED"><br><sub>I2C display and gauge</sub></td>
-<td width="33%" align="center"><img src="photos/15-audio-amp.png" width="280" alt="Section 4: the TRS pigtail, the switched 3.5 mm breakout, the passive stereo-to-mono summing network and the class-D amplifier"><br><sub>Audio out and amplifier</sub></td>
-<td width="33%" align="center"><img src="photos/16-emu-overview.png" width="280" alt="The desktop emulator showing the four-track pattern overview"><br><sub>Emulator overview</sub></td>
-<td width="33%" align="center"><img src="photos/17-emu-lead.png" width="280" alt="The emulator's lead sequencer view"><br><sub>Lead sequencer</sub></td>
-<td width="33%" align="center"><img src="photos/18-emu-bass.png" width="280" alt="The emulator's bass view with the on-screen keyboard and root scale"><br><sub>Bass view</sub></td>
-<td width="33%" align="center"><img src="photos/19-emu-drum.png" width="280" alt="The emulator's drum view, showing the per-voice step matrix"><br><sub>Drum step matrix</sub></td>
-<td width="33%" align="center"><img src="photos/20-emu-boot.png" width="280" alt="The emulator's boot splash and sonar sweep"><br><sub>Boot splash</sub></td>
-<td width="33%" align="center"><img src="photos/21-emu-minigame.png" width="280" alt="The ABYSS RUN mini-game running inside the emulator's display panel"><br><sub>ABYSS RUN</sub></td>
-<td width="33%" align="center"><img src="photos/22-oled-overview.png" width="280" alt="The four-track pattern overview as drawn on the 128 by 64 OLED"><br><sub>Track overview</sub></td>
-<td width="33%" align="center"><img src="photos/23-oled-lead.png" width="280" alt="The lead track scene, a submarine sonar display"><br><sub>Lead scene</sub></td>
-<td width="33%" align="center"><img src="photos/24-oled-bass.png" width="280" alt="The bass track scene, an abyssal diver"><br><sub>Bass scene</sub></td>
-<td width="33%" align="center"><img src="photos/25-oled-pad.png" width="280" alt="The pad track scene, a jellyfish reef"><br><sub>Pad scene</sub></td>
-<td width="33%" align="center"><img src="photos/26-oled-drums.png" width="280" alt="The drum track scene, a submarine cockpit"><br><sub>Drum scene</sub></td>
-<td width="33%" align="center"><img src="photos/27-oled-drum-kit.png" width="280" alt="The drum kit browser, listing the hybrid sampled and synthesised kits"><br><sub>Drum kit browser</sub></td>
-<td width="33%" align="center"><img src="photos/28-oled-sound-select.png" width="280" alt="The sound browser, with the 1-bit marine creatures standing in for each engine"><br><sub>Sound browser</sub></td>
-<td width="33%" align="center"><img src="photos/29-oled-fx.png" width="280" alt="The punch-in master effects overlay, with the active effect highlighted"><br><sub>Effects overlay</sub></td>
-<td width="33%" align="center"><img src="photos/30-oled-minigame.png" width="280" alt="ABYSS RUN rendered natively in the OLED framebuffer"><br><sub>ABYSS RUN on the OLED</sub></td>
 <td width="33%" align="center"><img src="photos/31-oled-boot.png" width="280" alt="The boot splash as it appears on the OLED"><br><sub>Boot splash</sub></td>
 <td width="33%" align="center"><img src="photos/32-pelican-case.png" width="280" alt="The marine carrying case around the device, with its TPU rim gasket and cam latches"><br><sub>Carrying case</sub></td>
 <td width="33%" align="center"><img src="photos/33-pelican-exploded.png" width="280" alt="Exploded view of the case: the lower tub, the upper lid and the two cam draw latches"><br><sub>Case parts</sub></td>
-<td width="33%" align="center"><img src="photos/34-pelican-print-cards.png" width="280" alt="The case parts laid out for printing, with their bed orientation"><br><sub>Case print cards</sub></td>
-<td width="33%" align="center"><img src="photos/35-idle-screensaver.gif" width="280" alt="The animated underwater screensaver that runs when the instrument is idle"><br><sub>Idle screensaver</sub></td>
-<td width="33%" align="center"><img src="photos/36-art-angler.png" width="280" alt="The 1-bit anglerfish sprite"><br><sub>Angler</sub></td>
-<td width="33%" align="center"><img src="photos/37-art-clam.png" width="280" alt="The 1-bit clam sprite"><br><sub>Clam</sub></td>
-<td width="33%" align="center"><img src="photos/38-art-cthulu.png" width="280" alt="The 1-bit Cthulhu sprite"><br><sub>Cthulhu</sub></td>
-<td width="33%" align="center"><img src="photos/39-art-jellyfish.png" width="280" alt="The 1-bit jellyfish sprite"><br><sub>Jellyfish</sub></td>
-<td width="33%" align="center"><img src="photos/40-art-manta.png" width="280" alt="The 1-bit manta ray sprite"><br><sub>Manta ray</sub></td>
-<td width="33%" align="center"><img src="photos/41-art-nautilus.png" width="280" alt="The 1-bit nautilus sprite"><br><sub>Nautilus</sub></td>
-<td width="33%" align="center"><img src="photos/42-art-seahorse.png" width="280" alt="The 1-bit seahorse sprite"><br><sub>Seahorse</sub></td>
-<td width="33%" align="center"><img src="photos/43-art-shark.png" width="280" alt="The 1-bit shark sprite"><br><sub>Shark</sub></td>
-<td width="33%" align="center"><img src="photos/44-art-squid.png" width="280" alt="The 1-bit squid sprite"><br><sub>Squid</sub></td>
-<td width="33%" align="center"><img src="photos/45-art-swordfish.png" width="280" alt="The 1-bit swordfish sprite"><br><sub>Swordfish</sub></td>
-<td width="33%" align="center"><img src="photos/46-art-treasure.png" width="280" alt="The 1-bit treasure chest sprite"><br><sub>Treasure</sub></td>
-<td width="33%" align="center"><img src="photos/47-art-turtle.png" width="280" alt="The 1-bit turtle sprite"><br><sub>Turtle</sub></td>
-<td width="33%" align="center"><img src="photos/48-art-crab.png" width="280" alt="The 1-bit crab sprite"><br><sub>Crab</sub></td>
-<td width="33%" align="center"><img src="photos/49-art-dolphin.png" width="280" alt="The 1-bit dolphin sprite"><br><sub>Dolphin</sub></td>
-<td width="33%" align="center"><img src="photos/50-art-moray.png" width="280" alt="The 1-bit moray eel sprite"><br><sub>Moray eel</sub></td>
-<td width="33%" align="center"><img src="photos/51-art-whale.png" width="280" alt="The 1-bit whale sprite"><br><sub>Whale</sub></td>
 </tr>
 <tr>
-<td width="33%" align="center"><img src="photos/01-device-front.jpg" width="280" alt="The assembled DEEP-C seen from the front, showing the yellow faceplate with the DEEP-C lettering and submarine icon, the recessed OLED, the speaker grille and the two four-by-four silicone key grids"><br><sub>The finished faceplate</sub></td>
-<td width="33%" align="center"><img src="photos/02-device-rear.jpg" width="280" alt="The rear of the enclosure, an unbroken yellow skin inside the dark grey perimeter bumper, with the paperclip reset aperture at the lower left"><br><sub>Rear skin</sub></td>
-<td width="33%" align="center"><img src="photos/03-device-top.jpg" width="280" alt="The top edge of the finished unit, carrying the flush 3.5 mm audio jack, the power rocker and the USB-C port"><br><sub>Top edge</sub></td>
-<td width="33%" align="center"><img src="photos/04-interior-modules.jpg" width="280" alt="The enclosure interior with the USB-C charger and boost board, the class-D amplifier, the fuel gauge, the audio jack and the LiPo cell sitting in their printed bays"><br><sub>Internals</sub></td>
-<td width="33%" align="center"><img src="photos/05-interior-fitted.jpg" width="280" alt="The same interior with the OLED on its standoffs and both silicone keypads seated on the controller board, the display running the sonar sweep"><br><sub>Display and keypads fitted</sub></td>
-<td width="33%" align="center"><img src="photos/06-assembled-model.png" width="280" alt="The assembled multi-material 3D model of the enclosure with the yellow faceplate and dark grey chassis"><br><sub>Assembled model</sub></td>
-<td width="33%" align="center"><img src="photos/07-device-mockup.png" width="280" alt="Overall view of the finished device as a CAD render"><br><sub>Device mockup</sub></td>
-<td width="33%" align="center"><img src="photos/08-exploded-enclosure.png" width="280" alt="Exploded CAD assembly showing the faceplate, the button grid and bezel, and the combined chassis and rear skin"><br><sub>Exploded assembly</sub></td>
-<td width="33%" align="center"><img src="photos/09-print-cards.png" width="280" alt="Each printed part shown with its print orientation and nozzle assignment"><br><sub>Print cards</sub></td>
-<td width="33%" align="center"><img src="photos/10-fitment-map.png" width="280" alt="Internal hardware fitment map, with the Z-height of every module inside the chassis"><br><sub>Fitment map</sub></td>
-<td width="33%" align="center"><img src="photos/11-system-architecture.png" width="280" alt="System architecture and wiring overview across the four schematic sections"><br><sub>System architecture</sub></td>
-<td width="33%" align="center"><img src="photos/12-power-charging.png" width="280" alt="Section 1: the LiPo, the MAX17048 fuel gauge, the bq25185 charger with its 5 V boost, and the power rocker wired to the enable pin"><br><sub>Power and charging</sub></td>
-<td width="33%" align="center"><img src="photos/13-mcu-usb.png" width="280" alt="Section 2: the NeoTrellis M4 Express with the internal micro-USB plug carrying USB-C charging and data into the board"><br><sub>MCU and USB data</sub></td>
-<td width="33%" align="center"><img src="photos/14-i2c-bus.png" width="280" alt="Section 3: the shared 400 kHz I2C bus running from the controller to the fuel gauge and on to the OLED"><br><sub>I2C display and gauge</sub></td>
-<td width="33%" align="center"><img src="photos/15-audio-amp.png" width="280" alt="Section 4: the TRS pigtail, the switched 3.5 mm breakout, the passive stereo-to-mono summing network and the class-D amplifier"><br><sub>Audio out and amplifier</sub></td>
-<td width="33%" align="center"><img src="photos/16-emu-overview.png" width="280" alt="The desktop emulator showing the four-track pattern overview"><br><sub>Emulator overview</sub></td>
-<td width="33%" align="center"><img src="photos/17-emu-lead.png" width="280" alt="The emulator's lead sequencer view"><br><sub>Lead sequencer</sub></td>
-<td width="33%" align="center"><img src="photos/18-emu-bass.png" width="280" alt="The emulator's bass view with the on-screen keyboard and root scale"><br><sub>Bass view</sub></td>
-<td width="33%" align="center"><img src="photos/19-emu-drum.png" width="280" alt="The emulator's drum view, showing the per-voice step matrix"><br><sub>Drum step matrix</sub></td>
-<td width="33%" align="center"><img src="photos/20-emu-boot.png" width="280" alt="The emulator's boot splash and sonar sweep"><br><sub>Boot splash</sub></td>
-<td width="33%" align="center"><img src="photos/21-emu-minigame.png" width="280" alt="The ABYSS RUN mini-game running inside the emulator's display panel"><br><sub>ABYSS RUN</sub></td>
-<td width="33%" align="center"><img src="photos/22-oled-overview.png" width="280" alt="The four-track pattern overview as drawn on the 128 by 64 OLED"><br><sub>Track overview</sub></td>
-<td width="33%" align="center"><img src="photos/23-oled-lead.png" width="280" alt="The lead track scene, a submarine sonar display"><br><sub>Lead scene</sub></td>
-<td width="33%" align="center"><img src="photos/24-oled-bass.png" width="280" alt="The bass track scene, an abyssal diver"><br><sub>Bass scene</sub></td>
-<td width="33%" align="center"><img src="photos/25-oled-pad.png" width="280" alt="The pad track scene, a jellyfish reef"><br><sub>Pad scene</sub></td>
-<td width="33%" align="center"><img src="photos/26-oled-drums.png" width="280" alt="The drum track scene, a submarine cockpit"><br><sub>Drum scene</sub></td>
-<td width="33%" align="center"><img src="photos/27-oled-drum-kit.png" width="280" alt="The drum kit browser, listing the hybrid sampled and synthesised kits"><br><sub>Drum kit browser</sub></td>
-<td width="33%" align="center"><img src="photos/28-oled-sound-select.png" width="280" alt="The sound browser, with the 1-bit marine creatures standing in for each engine"><br><sub>Sound browser</sub></td>
-<td width="33%" align="center"><img src="photos/29-oled-fx.png" width="280" alt="The punch-in master effects overlay, with the active effect highlighted"><br><sub>Effects overlay</sub></td>
-<td width="33%" align="center"><img src="photos/30-oled-minigame.png" width="280" alt="ABYSS RUN rendered natively in the OLED framebuffer"><br><sub>ABYSS RUN on the OLED</sub></td>
-<td width="33%" align="center"><img src="photos/31-oled-boot.png" width="280" alt="The boot splash as it appears on the OLED"><br><sub>Boot splash</sub></td>
-<td width="33%" align="center"><img src="photos/32-pelican-case.png" width="280" alt="The marine carrying case around the device, with its TPU rim gasket and cam latches"><br><sub>Carrying case</sub></td>
-<td width="33%" align="center"><img src="photos/33-pelican-exploded.png" width="280" alt="Exploded view of the case: the lower tub, the upper lid and the two cam draw latches"><br><sub>Case parts</sub></td>
 <td width="33%" align="center"><img src="photos/34-pelican-print-cards.png" width="280" alt="The case parts laid out for printing, with their bed orientation"><br><sub>Case print cards</sub></td>
 <td width="33%" align="center"><img src="photos/35-idle-screensaver.gif" width="280" alt="The animated underwater screensaver that runs when the instrument is idle"><br><sub>Idle screensaver</sub></td>
 <td width="33%" align="center"><img src="photos/36-art-angler.png" width="280" alt="The 1-bit anglerfish sprite"><br><sub>Angler</sub></td>
-<td width="33%" align="center"><img src="photos/37-art-clam.png" width="280" alt="The 1-bit clam sprite"><br><sub>Clam</sub></td>
-<td width="33%" align="center"><img src="photos/38-art-cthulu.png" width="280" alt="The 1-bit Cthulhu sprite"><br><sub>Cthulhu</sub></td>
-<td width="33%" align="center"><img src="photos/39-art-jellyfish.png" width="280" alt="The 1-bit jellyfish sprite"><br><sub>Jellyfish</sub></td>
-<td width="33%" align="center"><img src="photos/40-art-manta.png" width="280" alt="The 1-bit manta ray sprite"><br><sub>Manta ray</sub></td>
-<td width="33%" align="center"><img src="photos/41-art-nautilus.png" width="280" alt="The 1-bit nautilus sprite"><br><sub>Nautilus</sub></td>
-<td width="33%" align="center"><img src="photos/42-art-seahorse.png" width="280" alt="The 1-bit seahorse sprite"><br><sub>Seahorse</sub></td>
-<td width="33%" align="center"><img src="photos/43-art-shark.png" width="280" alt="The 1-bit shark sprite"><br><sub>Shark</sub></td>
-<td width="33%" align="center"><img src="photos/44-art-squid.png" width="280" alt="The 1-bit squid sprite"><br><sub>Squid</sub></td>
-<td width="33%" align="center"><img src="photos/45-art-swordfish.png" width="280" alt="The 1-bit swordfish sprite"><br><sub>Swordfish</sub></td>
-<td width="33%" align="center"><img src="photos/46-art-treasure.png" width="280" alt="The 1-bit treasure chest sprite"><br><sub>Treasure</sub></td>
-<td width="33%" align="center"><img src="photos/47-art-turtle.png" width="280" alt="The 1-bit turtle sprite"><br><sub>Turtle</sub></td>
-<td width="33%" align="center"><img src="photos/48-art-crab.png" width="280" alt="The 1-bit crab sprite"><br><sub>Crab</sub></td>
-<td width="33%" align="center"><img src="photos/49-art-dolphin.png" width="280" alt="The 1-bit dolphin sprite"><br><sub>Dolphin</sub></td>
-<td width="33%" align="center"><img src="photos/50-art-moray.png" width="280" alt="The 1-bit moray eel sprite"><br><sub>Moray eel</sub></td>
-<td width="33%" align="center"><img src="photos/51-art-whale.png" width="280" alt="The 1-bit whale sprite"><br><sub>Whale</sub></td>
 </tr>
 <tr>
-<td width="33%" align="center"><img src="photos/01-device-front.jpg" width="280" alt="The assembled DEEP-C seen from the front, showing the yellow faceplate with the DEEP-C lettering and submarine icon, the recessed OLED, the speaker grille and the two four-by-four silicone key grids"><br><sub>The finished faceplate</sub></td>
-<td width="33%" align="center"><img src="photos/02-device-rear.jpg" width="280" alt="The rear of the enclosure, an unbroken yellow skin inside the dark grey perimeter bumper, with the paperclip reset aperture at the lower left"><br><sub>Rear skin</sub></td>
-<td width="33%" align="center"><img src="photos/03-device-top.jpg" width="280" alt="The top edge of the finished unit, carrying the flush 3.5 mm audio jack, the power rocker and the USB-C port"><br><sub>Top edge</sub></td>
-<td width="33%" align="center"><img src="photos/04-interior-modules.jpg" width="280" alt="The enclosure interior with the USB-C charger and boost board, the class-D amplifier, the fuel gauge, the audio jack and the LiPo cell sitting in their printed bays"><br><sub>Internals</sub></td>
-<td width="33%" align="center"><img src="photos/05-interior-fitted.jpg" width="280" alt="The same interior with the OLED on its standoffs and both silicone keypads seated on the controller board, the display running the sonar sweep"><br><sub>Display and keypads fitted</sub></td>
-<td width="33%" align="center"><img src="photos/06-assembled-model.png" width="280" alt="The assembled multi-material 3D model of the enclosure with the yellow faceplate and dark grey chassis"><br><sub>Assembled model</sub></td>
-<td width="33%" align="center"><img src="photos/07-device-mockup.png" width="280" alt="Overall view of the finished device as a CAD render"><br><sub>Device mockup</sub></td>
-<td width="33%" align="center"><img src="photos/08-exploded-enclosure.png" width="280" alt="Exploded CAD assembly showing the faceplate, the button grid and bezel, and the combined chassis and rear skin"><br><sub>Exploded assembly</sub></td>
-<td width="33%" align="center"><img src="photos/09-print-cards.png" width="280" alt="Each printed part shown with its print orientation and nozzle assignment"><br><sub>Print cards</sub></td>
-<td width="33%" align="center"><img src="photos/10-fitment-map.png" width="280" alt="Internal hardware fitment map, with the Z-height of every module inside the chassis"><br><sub>Fitment map</sub></td>
-<td width="33%" align="center"><img src="photos/11-system-architecture.png" width="280" alt="System architecture and wiring overview across the four schematic sections"><br><sub>System architecture</sub></td>
-<td width="33%" align="center"><img src="photos/12-power-charging.png" width="280" alt="Section 1: the LiPo, the MAX17048 fuel gauge, the bq25185 charger with its 5 V boost, and the power rocker wired to the enable pin"><br><sub>Power and charging</sub></td>
-<td width="33%" align="center"><img src="photos/13-mcu-usb.png" width="280" alt="Section 2: the NeoTrellis M4 Express with the internal micro-USB plug carrying USB-C charging and data into the board"><br><sub>MCU and USB data</sub></td>
-<td width="33%" align="center"><img src="photos/14-i2c-bus.png" width="280" alt="Section 3: the shared 400 kHz I2C bus running from the controller to the fuel gauge and on to the OLED"><br><sub>I2C display and gauge</sub></td>
-<td width="33%" align="center"><img src="photos/15-audio-amp.png" width="280" alt="Section 4: the TRS pigtail, the switched 3.5 mm breakout, the passive stereo-to-mono summing network and the class-D amplifier"><br><sub>Audio out and amplifier</sub></td>
-<td width="33%" align="center"><img src="photos/16-emu-overview.png" width="280" alt="The desktop emulator showing the four-track pattern overview"><br><sub>Emulator overview</sub></td>
-<td width="33%" align="center"><img src="photos/17-emu-lead.png" width="280" alt="The emulator's lead sequencer view"><br><sub>Lead sequencer</sub></td>
-<td width="33%" align="center"><img src="photos/18-emu-bass.png" width="280" alt="The emulator's bass view with the on-screen keyboard and root scale"><br><sub>Bass view</sub></td>
-<td width="33%" align="center"><img src="photos/19-emu-drum.png" width="280" alt="The emulator's drum view, showing the per-voice step matrix"><br><sub>Drum step matrix</sub></td>
-<td width="33%" align="center"><img src="photos/20-emu-boot.png" width="280" alt="The emulator's boot splash and sonar sweep"><br><sub>Boot splash</sub></td>
-<td width="33%" align="center"><img src="photos/21-emu-minigame.png" width="280" alt="The ABYSS RUN mini-game running inside the emulator's display panel"><br><sub>ABYSS RUN</sub></td>
-<td width="33%" align="center"><img src="photos/22-oled-overview.png" width="280" alt="The four-track pattern overview as drawn on the 128 by 64 OLED"><br><sub>Track overview</sub></td>
-<td width="33%" align="center"><img src="photos/23-oled-lead.png" width="280" alt="The lead track scene, a submarine sonar display"><br><sub>Lead scene</sub></td>
-<td width="33%" align="center"><img src="photos/24-oled-bass.png" width="280" alt="The bass track scene, an abyssal diver"><br><sub>Bass scene</sub></td>
-<td width="33%" align="center"><img src="photos/25-oled-pad.png" width="280" alt="The pad track scene, a jellyfish reef"><br><sub>Pad scene</sub></td>
-<td width="33%" align="center"><img src="photos/26-oled-drums.png" width="280" alt="The drum track scene, a submarine cockpit"><br><sub>Drum scene</sub></td>
-<td width="33%" align="center"><img src="photos/27-oled-drum-kit.png" width="280" alt="The drum kit browser, listing the hybrid sampled and synthesised kits"><br><sub>Drum kit browser</sub></td>
-<td width="33%" align="center"><img src="photos/28-oled-sound-select.png" width="280" alt="The sound browser, with the 1-bit marine creatures standing in for each engine"><br><sub>Sound browser</sub></td>
-<td width="33%" align="center"><img src="photos/29-oled-fx.png" width="280" alt="The punch-in master effects overlay, with the active effect highlighted"><br><sub>Effects overlay</sub></td>
-<td width="33%" align="center"><img src="photos/30-oled-minigame.png" width="280" alt="ABYSS RUN rendered natively in the OLED framebuffer"><br><sub>ABYSS RUN on the OLED</sub></td>
-<td width="33%" align="center"><img src="photos/31-oled-boot.png" width="280" alt="The boot splash as it appears on the OLED"><br><sub>Boot splash</sub></td>
-<td width="33%" align="center"><img src="photos/32-pelican-case.png" width="280" alt="The marine carrying case around the device, with its TPU rim gasket and cam latches"><br><sub>Carrying case</sub></td>
-<td width="33%" align="center"><img src="photos/33-pelican-exploded.png" width="280" alt="Exploded view of the case: the lower tub, the upper lid and the two cam draw latches"><br><sub>Case parts</sub></td>
-<td width="33%" align="center"><img src="photos/34-pelican-print-cards.png" width="280" alt="The case parts laid out for printing, with their bed orientation"><br><sub>Case print cards</sub></td>
-<td width="33%" align="center"><img src="photos/35-idle-screensaver.gif" width="280" alt="The animated underwater screensaver that runs when the instrument is idle"><br><sub>Idle screensaver</sub></td>
-<td width="33%" align="center"><img src="photos/36-art-angler.png" width="280" alt="The 1-bit anglerfish sprite"><br><sub>Angler</sub></td>
 <td width="33%" align="center"><img src="photos/37-art-clam.png" width="280" alt="The 1-bit clam sprite"><br><sub>Clam</sub></td>
 <td width="33%" align="center"><img src="photos/38-art-cthulu.png" width="280" alt="The 1-bit Cthulhu sprite"><br><sub>Cthulhu</sub></td>
 <td width="33%" align="center"><img src="photos/39-art-jellyfish.png" width="280" alt="The 1-bit jellyfish sprite"><br><sub>Jellyfish</sub></td>
-<td width="33%" align="center"><img src="photos/40-art-manta.png" width="280" alt="The 1-bit manta ray sprite"><br><sub>Manta ray</sub></td>
-<td width="33%" align="center"><img src="photos/41-art-nautilus.png" width="280" alt="The 1-bit nautilus sprite"><br><sub>Nautilus</sub></td>
-<td width="33%" align="center"><img src="photos/42-art-seahorse.png" width="280" alt="The 1-bit seahorse sprite"><br><sub>Seahorse</sub></td>
-<td width="33%" align="center"><img src="photos/43-art-shark.png" width="280" alt="The 1-bit shark sprite"><br><sub>Shark</sub></td>
-<td width="33%" align="center"><img src="photos/44-art-squid.png" width="280" alt="The 1-bit squid sprite"><br><sub>Squid</sub></td>
-<td width="33%" align="center"><img src="photos/45-art-swordfish.png" width="280" alt="The 1-bit swordfish sprite"><br><sub>Swordfish</sub></td>
-<td width="33%" align="center"><img src="photos/46-art-treasure.png" width="280" alt="The 1-bit treasure chest sprite"><br><sub>Treasure</sub></td>
-<td width="33%" align="center"><img src="photos/47-art-turtle.png" width="280" alt="The 1-bit turtle sprite"><br><sub>Turtle</sub></td>
-<td width="33%" align="center"><img src="photos/48-art-crab.png" width="280" alt="The 1-bit crab sprite"><br><sub>Crab</sub></td>
-<td width="33%" align="center"><img src="photos/49-art-dolphin.png" width="280" alt="The 1-bit dolphin sprite"><br><sub>Dolphin</sub></td>
-<td width="33%" align="center"><img src="photos/50-art-moray.png" width="280" alt="The 1-bit moray eel sprite"><br><sub>Moray eel</sub></td>
-<td width="33%" align="center"><img src="photos/51-art-whale.png" width="280" alt="The 1-bit whale sprite"><br><sub>Whale</sub></td>
 </tr>
 <tr>
-<td width="33%" align="center"><img src="photos/01-device-front.jpg" width="280" alt="The assembled DEEP-C seen from the front, showing the yellow faceplate with the DEEP-C lettering and submarine icon, the recessed OLED, the speaker grille and the two four-by-four silicone key grids"><br><sub>The finished faceplate</sub></td>
-<td width="33%" align="center"><img src="photos/02-device-rear.jpg" width="280" alt="The rear of the enclosure, an unbroken yellow skin inside the dark grey perimeter bumper, with the paperclip reset aperture at the lower left"><br><sub>Rear skin</sub></td>
-<td width="33%" align="center"><img src="photos/03-device-top.jpg" width="280" alt="The top edge of the finished unit, carrying the flush 3.5 mm audio jack, the power rocker and the USB-C port"><br><sub>Top edge</sub></td>
-<td width="33%" align="center"><img src="photos/04-interior-modules.jpg" width="280" alt="The enclosure interior with the USB-C charger and boost board, the class-D amplifier, the fuel gauge, the audio jack and the LiPo cell sitting in their printed bays"><br><sub>Internals</sub></td>
-<td width="33%" align="center"><img src="photos/05-interior-fitted.jpg" width="280" alt="The same interior with the OLED on its standoffs and both silicone keypads seated on the controller board, the display running the sonar sweep"><br><sub>Display and keypads fitted</sub></td>
-<td width="33%" align="center"><img src="photos/06-assembled-model.png" width="280" alt="The assembled multi-material 3D model of the enclosure with the yellow faceplate and dark grey chassis"><br><sub>Assembled model</sub></td>
-<td width="33%" align="center"><img src="photos/07-device-mockup.png" width="280" alt="Overall view of the finished device as a CAD render"><br><sub>Device mockup</sub></td>
-<td width="33%" align="center"><img src="photos/08-exploded-enclosure.png" width="280" alt="Exploded CAD assembly showing the faceplate, the button grid and bezel, and the combined chassis and rear skin"><br><sub>Exploded assembly</sub></td>
-<td width="33%" align="center"><img src="photos/09-print-cards.png" width="280" alt="Each printed part shown with its print orientation and nozzle assignment"><br><sub>Print cards</sub></td>
-<td width="33%" align="center"><img src="photos/10-fitment-map.png" width="280" alt="Internal hardware fitment map, with the Z-height of every module inside the chassis"><br><sub>Fitment map</sub></td>
-<td width="33%" align="center"><img src="photos/11-system-architecture.png" width="280" alt="System architecture and wiring overview across the four schematic sections"><br><sub>System architecture</sub></td>
-<td width="33%" align="center"><img src="photos/12-power-charging.png" width="280" alt="Section 1: the LiPo, the MAX17048 fuel gauge, the bq25185 charger with its 5 V boost, and the power rocker wired to the enable pin"><br><sub>Power and charging</sub></td>
-<td width="33%" align="center"><img src="photos/13-mcu-usb.png" width="280" alt="Section 2: the NeoTrellis M4 Express with the internal micro-USB plug carrying USB-C charging and data into the board"><br><sub>MCU and USB data</sub></td>
-<td width="33%" align="center"><img src="photos/14-i2c-bus.png" width="280" alt="Section 3: the shared 400 kHz I2C bus running from the controller to the fuel gauge and on to the OLED"><br><sub>I2C display and gauge</sub></td>
-<td width="33%" align="center"><img src="photos/15-audio-amp.png" width="280" alt="Section 4: the TRS pigtail, the switched 3.5 mm breakout, the passive stereo-to-mono summing network and the class-D amplifier"><br><sub>Audio out and amplifier</sub></td>
-<td width="33%" align="center"><img src="photos/16-emu-overview.png" width="280" alt="The desktop emulator showing the four-track pattern overview"><br><sub>Emulator overview</sub></td>
-<td width="33%" align="center"><img src="photos/17-emu-lead.png" width="280" alt="The emulator's lead sequencer view"><br><sub>Lead sequencer</sub></td>
-<td width="33%" align="center"><img src="photos/18-emu-bass.png" width="280" alt="The emulator's bass view with the on-screen keyboard and root scale"><br><sub>Bass view</sub></td>
-<td width="33%" align="center"><img src="photos/19-emu-drum.png" width="280" alt="The emulator's drum view, showing the per-voice step matrix"><br><sub>Drum step matrix</sub></td>
-<td width="33%" align="center"><img src="photos/20-emu-boot.png" width="280" alt="The emulator's boot splash and sonar sweep"><br><sub>Boot splash</sub></td>
-<td width="33%" align="center"><img src="photos/21-emu-minigame.png" width="280" alt="The ABYSS RUN mini-game running inside the emulator's display panel"><br><sub>ABYSS RUN</sub></td>
-<td width="33%" align="center"><img src="photos/22-oled-overview.png" width="280" alt="The four-track pattern overview as drawn on the 128 by 64 OLED"><br><sub>Track overview</sub></td>
-<td width="33%" align="center"><img src="photos/23-oled-lead.png" width="280" alt="The lead track scene, a submarine sonar display"><br><sub>Lead scene</sub></td>
-<td width="33%" align="center"><img src="photos/24-oled-bass.png" width="280" alt="The bass track scene, an abyssal diver"><br><sub>Bass scene</sub></td>
-<td width="33%" align="center"><img src="photos/25-oled-pad.png" width="280" alt="The pad track scene, a jellyfish reef"><br><sub>Pad scene</sub></td>
-<td width="33%" align="center"><img src="photos/26-oled-drums.png" width="280" alt="The drum track scene, a submarine cockpit"><br><sub>Drum scene</sub></td>
-<td width="33%" align="center"><img src="photos/27-oled-drum-kit.png" width="280" alt="The drum kit browser, listing the hybrid sampled and synthesised kits"><br><sub>Drum kit browser</sub></td>
-<td width="33%" align="center"><img src="photos/28-oled-sound-select.png" width="280" alt="The sound browser, with the 1-bit marine creatures standing in for each engine"><br><sub>Sound browser</sub></td>
-<td width="33%" align="center"><img src="photos/29-oled-fx.png" width="280" alt="The punch-in master effects overlay, with the active effect highlighted"><br><sub>Effects overlay</sub></td>
-<td width="33%" align="center"><img src="photos/30-oled-minigame.png" width="280" alt="ABYSS RUN rendered natively in the OLED framebuffer"><br><sub>ABYSS RUN on the OLED</sub></td>
-<td width="33%" align="center"><img src="photos/31-oled-boot.png" width="280" alt="The boot splash as it appears on the OLED"><br><sub>Boot splash</sub></td>
-<td width="33%" align="center"><img src="photos/32-pelican-case.png" width="280" alt="The marine carrying case around the device, with its TPU rim gasket and cam latches"><br><sub>Carrying case</sub></td>
-<td width="33%" align="center"><img src="photos/33-pelican-exploded.png" width="280" alt="Exploded view of the case: the lower tub, the upper lid and the two cam draw latches"><br><sub>Case parts</sub></td>
-<td width="33%" align="center"><img src="photos/34-pelican-print-cards.png" width="280" alt="The case parts laid out for printing, with their bed orientation"><br><sub>Case print cards</sub></td>
-<td width="33%" align="center"><img src="photos/35-idle-screensaver.gif" width="280" alt="The animated underwater screensaver that runs when the instrument is idle"><br><sub>Idle screensaver</sub></td>
-<td width="33%" align="center"><img src="photos/36-art-angler.png" width="280" alt="The 1-bit anglerfish sprite"><br><sub>Angler</sub></td>
-<td width="33%" align="center"><img src="photos/37-art-clam.png" width="280" alt="The 1-bit clam sprite"><br><sub>Clam</sub></td>
-<td width="33%" align="center"><img src="photos/38-art-cthulu.png" width="280" alt="The 1-bit Cthulhu sprite"><br><sub>Cthulhu</sub></td>
-<td width="33%" align="center"><img src="photos/39-art-jellyfish.png" width="280" alt="The 1-bit jellyfish sprite"><br><sub>Jellyfish</sub></td>
 <td width="33%" align="center"><img src="photos/40-art-manta.png" width="280" alt="The 1-bit manta ray sprite"><br><sub>Manta ray</sub></td>
 <td width="33%" align="center"><img src="photos/41-art-nautilus.png" width="280" alt="The 1-bit nautilus sprite"><br><sub>Nautilus</sub></td>
 <td width="33%" align="center"><img src="photos/42-art-seahorse.png" width="280" alt="The 1-bit seahorse sprite"><br><sub>Seahorse</sub></td>
-<td width="33%" align="center"><img src="photos/43-art-shark.png" width="280" alt="The 1-bit shark sprite"><br><sub>Shark</sub></td>
-<td width="33%" align="center"><img src="photos/44-art-squid.png" width="280" alt="The 1-bit squid sprite"><br><sub>Squid</sub></td>
-<td width="33%" align="center"><img src="photos/45-art-swordfish.png" width="280" alt="The 1-bit swordfish sprite"><br><sub>Swordfish</sub></td>
-<td width="33%" align="center"><img src="photos/46-art-treasure.png" width="280" alt="The 1-bit treasure chest sprite"><br><sub>Treasure</sub></td>
-<td width="33%" align="center"><img src="photos/47-art-turtle.png" width="280" alt="The 1-bit turtle sprite"><br><sub>Turtle</sub></td>
-<td width="33%" align="center"><img src="photos/48-art-crab.png" width="280" alt="The 1-bit crab sprite"><br><sub>Crab</sub></td>
-<td width="33%" align="center"><img src="photos/49-art-dolphin.png" width="280" alt="The 1-bit dolphin sprite"><br><sub>Dolphin</sub></td>
-<td width="33%" align="center"><img src="photos/50-art-moray.png" width="280" alt="The 1-bit moray eel sprite"><br><sub>Moray eel</sub></td>
-<td width="33%" align="center"><img src="photos/51-art-whale.png" width="280" alt="The 1-bit whale sprite"><br><sub>Whale</sub></td>
 </tr>
 <tr>
-<td width="33%" align="center"><img src="photos/01-device-front.jpg" width="280" alt="The assembled DEEP-C seen from the front, showing the yellow faceplate with the DEEP-C lettering and submarine icon, the recessed OLED, the speaker grille and the two four-by-four silicone key grids"><br><sub>The finished faceplate</sub></td>
-<td width="33%" align="center"><img src="photos/02-device-rear.jpg" width="280" alt="The rear of the enclosure, an unbroken yellow skin inside the dark grey perimeter bumper, with the paperclip reset aperture at the lower left"><br><sub>Rear skin</sub></td>
-<td width="33%" align="center"><img src="photos/03-device-top.jpg" width="280" alt="The top edge of the finished unit, carrying the flush 3.5 mm audio jack, the power rocker and the USB-C port"><br><sub>Top edge</sub></td>
-<td width="33%" align="center"><img src="photos/04-interior-modules.jpg" width="280" alt="The enclosure interior with the USB-C charger and boost board, the class-D amplifier, the fuel gauge, the audio jack and the LiPo cell sitting in their printed bays"><br><sub>Internals</sub></td>
-<td width="33%" align="center"><img src="photos/05-interior-fitted.jpg" width="280" alt="The same interior with the OLED on its standoffs and both silicone keypads seated on the controller board, the display running the sonar sweep"><br><sub>Display and keypads fitted</sub></td>
-<td width="33%" align="center"><img src="photos/06-assembled-model.png" width="280" alt="The assembled multi-material 3D model of the enclosure with the yellow faceplate and dark grey chassis"><br><sub>Assembled model</sub></td>
-<td width="33%" align="center"><img src="photos/07-device-mockup.png" width="280" alt="Overall view of the finished device as a CAD render"><br><sub>Device mockup</sub></td>
-<td width="33%" align="center"><img src="photos/08-exploded-enclosure.png" width="280" alt="Exploded CAD assembly showing the faceplate, the button grid and bezel, and the combined chassis and rear skin"><br><sub>Exploded assembly</sub></td>
-<td width="33%" align="center"><img src="photos/09-print-cards.png" width="280" alt="Each printed part shown with its print orientation and nozzle assignment"><br><sub>Print cards</sub></td>
-<td width="33%" align="center"><img src="photos/10-fitment-map.png" width="280" alt="Internal hardware fitment map, with the Z-height of every module inside the chassis"><br><sub>Fitment map</sub></td>
-<td width="33%" align="center"><img src="photos/11-system-architecture.png" width="280" alt="System architecture and wiring overview across the four schematic sections"><br><sub>System architecture</sub></td>
-<td width="33%" align="center"><img src="photos/12-power-charging.png" width="280" alt="Section 1: the LiPo, the MAX17048 fuel gauge, the bq25185 charger with its 5 V boost, and the power rocker wired to the enable pin"><br><sub>Power and charging</sub></td>
-<td width="33%" align="center"><img src="photos/13-mcu-usb.png" width="280" alt="Section 2: the NeoTrellis M4 Express with the internal micro-USB plug carrying USB-C charging and data into the board"><br><sub>MCU and USB data</sub></td>
-<td width="33%" align="center"><img src="photos/14-i2c-bus.png" width="280" alt="Section 3: the shared 400 kHz I2C bus running from the controller to the fuel gauge and on to the OLED"><br><sub>I2C display and gauge</sub></td>
-<td width="33%" align="center"><img src="photos/15-audio-amp.png" width="280" alt="Section 4: the TRS pigtail, the switched 3.5 mm breakout, the passive stereo-to-mono summing network and the class-D amplifier"><br><sub>Audio out and amplifier</sub></td>
-<td width="33%" align="center"><img src="photos/16-emu-overview.png" width="280" alt="The desktop emulator showing the four-track pattern overview"><br><sub>Emulator overview</sub></td>
-<td width="33%" align="center"><img src="photos/17-emu-lead.png" width="280" alt="The emulator's lead sequencer view"><br><sub>Lead sequencer</sub></td>
-<td width="33%" align="center"><img src="photos/18-emu-bass.png" width="280" alt="The emulator's bass view with the on-screen keyboard and root scale"><br><sub>Bass view</sub></td>
-<td width="33%" align="center"><img src="photos/19-emu-drum.png" width="280" alt="The emulator's drum view, showing the per-voice step matrix"><br><sub>Drum step matrix</sub></td>
-<td width="33%" align="center"><img src="photos/20-emu-boot.png" width="280" alt="The emulator's boot splash and sonar sweep"><br><sub>Boot splash</sub></td>
-<td width="33%" align="center"><img src="photos/21-emu-minigame.png" width="280" alt="The ABYSS RUN mini-game running inside the emulator's display panel"><br><sub>ABYSS RUN</sub></td>
-<td width="33%" align="center"><img src="photos/22-oled-overview.png" width="280" alt="The four-track pattern overview as drawn on the 128 by 64 OLED"><br><sub>Track overview</sub></td>
-<td width="33%" align="center"><img src="photos/23-oled-lead.png" width="280" alt="The lead track scene, a submarine sonar display"><br><sub>Lead scene</sub></td>
-<td width="33%" align="center"><img src="photos/24-oled-bass.png" width="280" alt="The bass track scene, an abyssal diver"><br><sub>Bass scene</sub></td>
-<td width="33%" align="center"><img src="photos/25-oled-pad.png" width="280" alt="The pad track scene, a jellyfish reef"><br><sub>Pad scene</sub></td>
-<td width="33%" align="center"><img src="photos/26-oled-drums.png" width="280" alt="The drum track scene, a submarine cockpit"><br><sub>Drum scene</sub></td>
-<td width="33%" align="center"><img src="photos/27-oled-drum-kit.png" width="280" alt="The drum kit browser, listing the hybrid sampled and synthesised kits"><br><sub>Drum kit browser</sub></td>
-<td width="33%" align="center"><img src="photos/28-oled-sound-select.png" width="280" alt="The sound browser, with the 1-bit marine creatures standing in for each engine"><br><sub>Sound browser</sub></td>
-<td width="33%" align="center"><img src="photos/29-oled-fx.png" width="280" alt="The punch-in master effects overlay, with the active effect highlighted"><br><sub>Effects overlay</sub></td>
-<td width="33%" align="center"><img src="photos/30-oled-minigame.png" width="280" alt="ABYSS RUN rendered natively in the OLED framebuffer"><br><sub>ABYSS RUN on the OLED</sub></td>
-<td width="33%" align="center"><img src="photos/31-oled-boot.png" width="280" alt="The boot splash as it appears on the OLED"><br><sub>Boot splash</sub></td>
-<td width="33%" align="center"><img src="photos/32-pelican-case.png" width="280" alt="The marine carrying case around the device, with its TPU rim gasket and cam latches"><br><sub>Carrying case</sub></td>
-<td width="33%" align="center"><img src="photos/33-pelican-exploded.png" width="280" alt="Exploded view of the case: the lower tub, the upper lid and the two cam draw latches"><br><sub>Case parts</sub></td>
-<td width="33%" align="center"><img src="photos/34-pelican-print-cards.png" width="280" alt="The case parts laid out for printing, with their bed orientation"><br><sub>Case print cards</sub></td>
-<td width="33%" align="center"><img src="photos/35-idle-screensaver.gif" width="280" alt="The animated underwater screensaver that runs when the instrument is idle"><br><sub>Idle screensaver</sub></td>
-<td width="33%" align="center"><img src="photos/36-art-angler.png" width="280" alt="The 1-bit anglerfish sprite"><br><sub>Angler</sub></td>
-<td width="33%" align="center"><img src="photos/37-art-clam.png" width="280" alt="The 1-bit clam sprite"><br><sub>Clam</sub></td>
-<td width="33%" align="center"><img src="photos/38-art-cthulu.png" width="280" alt="The 1-bit Cthulhu sprite"><br><sub>Cthulhu</sub></td>
-<td width="33%" align="center"><img src="photos/39-art-jellyfish.png" width="280" alt="The 1-bit jellyfish sprite"><br><sub>Jellyfish</sub></td>
-<td width="33%" align="center"><img src="photos/40-art-manta.png" width="280" alt="The 1-bit manta ray sprite"><br><sub>Manta ray</sub></td>
-<td width="33%" align="center"><img src="photos/41-art-nautilus.png" width="280" alt="The 1-bit nautilus sprite"><br><sub>Nautilus</sub></td>
-<td width="33%" align="center"><img src="photos/42-art-seahorse.png" width="280" alt="The 1-bit seahorse sprite"><br><sub>Seahorse</sub></td>
 <td width="33%" align="center"><img src="photos/43-art-shark.png" width="280" alt="The 1-bit shark sprite"><br><sub>Shark</sub></td>
 <td width="33%" align="center"><img src="photos/44-art-squid.png" width="280" alt="The 1-bit squid sprite"><br><sub>Squid</sub></td>
 <td width="33%" align="center"><img src="photos/45-art-swordfish.png" width="280" alt="The 1-bit swordfish sprite"><br><sub>Swordfish</sub></td>
-<td width="33%" align="center"><img src="photos/46-art-treasure.png" width="280" alt="The 1-bit treasure chest sprite"><br><sub>Treasure</sub></td>
-<td width="33%" align="center"><img src="photos/47-art-turtle.png" width="280" alt="The 1-bit turtle sprite"><br><sub>Turtle</sub></td>
-<td width="33%" align="center"><img src="photos/48-art-crab.png" width="280" alt="The 1-bit crab sprite"><br><sub>Crab</sub></td>
-<td width="33%" align="center"><img src="photos/49-art-dolphin.png" width="280" alt="The 1-bit dolphin sprite"><br><sub>Dolphin</sub></td>
-<td width="33%" align="center"><img src="photos/50-art-moray.png" width="280" alt="The 1-bit moray eel sprite"><br><sub>Moray eel</sub></td>
-<td width="33%" align="center"><img src="photos/51-art-whale.png" width="280" alt="The 1-bit whale sprite"><br><sub>Whale</sub></td>
 </tr>
 <tr>
-<td width="33%" align="center"><img src="photos/01-device-front.jpg" width="280" alt="The assembled DEEP-C seen from the front, showing the yellow faceplate with the DEEP-C lettering and submarine icon, the recessed OLED, the speaker grille and the two four-by-four silicone key grids"><br><sub>The finished faceplate</sub></td>
-<td width="33%" align="center"><img src="photos/02-device-rear.jpg" width="280" alt="The rear of the enclosure, an unbroken yellow skin inside the dark grey perimeter bumper, with the paperclip reset aperture at the lower left"><br><sub>Rear skin</sub></td>
-<td width="33%" align="center"><img src="photos/03-device-top.jpg" width="280" alt="The top edge of the finished unit, carrying the flush 3.5 mm audio jack, the power rocker and the USB-C port"><br><sub>Top edge</sub></td>
-<td width="33%" align="center"><img src="photos/04-interior-modules.jpg" width="280" alt="The enclosure interior with the USB-C charger and boost board, the class-D amplifier, the fuel gauge, the audio jack and the LiPo cell sitting in their printed bays"><br><sub>Internals</sub></td>
-<td width="33%" align="center"><img src="photos/05-interior-fitted.jpg" width="280" alt="The same interior with the OLED on its standoffs and both silicone keypads seated on the controller board, the display running the sonar sweep"><br><sub>Display and keypads fitted</sub></td>
-<td width="33%" align="center"><img src="photos/06-assembled-model.png" width="280" alt="The assembled multi-material 3D model of the enclosure with the yellow faceplate and dark grey chassis"><br><sub>Assembled model</sub></td>
-<td width="33%" align="center"><img src="photos/07-device-mockup.png" width="280" alt="Overall view of the finished device as a CAD render"><br><sub>Device mockup</sub></td>
-<td width="33%" align="center"><img src="photos/08-exploded-enclosure.png" width="280" alt="Exploded CAD assembly showing the faceplate, the button grid and bezel, and the combined chassis and rear skin"><br><sub>Exploded assembly</sub></td>
-<td width="33%" align="center"><img src="photos/09-print-cards.png" width="280" alt="Each printed part shown with its print orientation and nozzle assignment"><br><sub>Print cards</sub></td>
-<td width="33%" align="center"><img src="photos/10-fitment-map.png" width="280" alt="Internal hardware fitment map, with the Z-height of every module inside the chassis"><br><sub>Fitment map</sub></td>
-<td width="33%" align="center"><img src="photos/11-system-architecture.png" width="280" alt="System architecture and wiring overview across the four schematic sections"><br><sub>System architecture</sub></td>
-<td width="33%" align="center"><img src="photos/12-power-charging.png" width="280" alt="Section 1: the LiPo, the MAX17048 fuel gauge, the bq25185 charger with its 5 V boost, and the power rocker wired to the enable pin"><br><sub>Power and charging</sub></td>
-<td width="33%" align="center"><img src="photos/13-mcu-usb.png" width="280" alt="Section 2: the NeoTrellis M4 Express with the internal micro-USB plug carrying USB-C charging and data into the board"><br><sub>MCU and USB data</sub></td>
-<td width="33%" align="center"><img src="photos/14-i2c-bus.png" width="280" alt="Section 3: the shared 400 kHz I2C bus running from the controller to the fuel gauge and on to the OLED"><br><sub>I2C display and gauge</sub></td>
-<td width="33%" align="center"><img src="photos/15-audio-amp.png" width="280" alt="Section 4: the TRS pigtail, the switched 3.5 mm breakout, the passive stereo-to-mono summing network and the class-D amplifier"><br><sub>Audio out and amplifier</sub></td>
-<td width="33%" align="center"><img src="photos/16-emu-overview.png" width="280" alt="The desktop emulator showing the four-track pattern overview"><br><sub>Emulator overview</sub></td>
-<td width="33%" align="center"><img src="photos/17-emu-lead.png" width="280" alt="The emulator's lead sequencer view"><br><sub>Lead sequencer</sub></td>
-<td width="33%" align="center"><img src="photos/18-emu-bass.png" width="280" alt="The emulator's bass view with the on-screen keyboard and root scale"><br><sub>Bass view</sub></td>
-<td width="33%" align="center"><img src="photos/19-emu-drum.png" width="280" alt="The emulator's drum view, showing the per-voice step matrix"><br><sub>Drum step matrix</sub></td>
-<td width="33%" align="center"><img src="photos/20-emu-boot.png" width="280" alt="The emulator's boot splash and sonar sweep"><br><sub>Boot splash</sub></td>
-<td width="33%" align="center"><img src="photos/21-emu-minigame.png" width="280" alt="The ABYSS RUN mini-game running inside the emulator's display panel"><br><sub>ABYSS RUN</sub></td>
-<td width="33%" align="center"><img src="photos/22-oled-overview.png" width="280" alt="The four-track pattern overview as drawn on the 128 by 64 OLED"><br><sub>Track overview</sub></td>
-<td width="33%" align="center"><img src="photos/23-oled-lead.png" width="280" alt="The lead track scene, a submarine sonar display"><br><sub>Lead scene</sub></td>
-<td width="33%" align="center"><img src="photos/24-oled-bass.png" width="280" alt="The bass track scene, an abyssal diver"><br><sub>Bass scene</sub></td>
-<td width="33%" align="center"><img src="photos/25-oled-pad.png" width="280" alt="The pad track scene, a jellyfish reef"><br><sub>Pad scene</sub></td>
-<td width="33%" align="center"><img src="photos/26-oled-drums.png" width="280" alt="The drum track scene, a submarine cockpit"><br><sub>Drum scene</sub></td>
-<td width="33%" align="center"><img src="photos/27-oled-drum-kit.png" width="280" alt="The drum kit browser, listing the hybrid sampled and synthesised kits"><br><sub>Drum kit browser</sub></td>
-<td width="33%" align="center"><img src="photos/28-oled-sound-select.png" width="280" alt="The sound browser, with the 1-bit marine creatures standing in for each engine"><br><sub>Sound browser</sub></td>
-<td width="33%" align="center"><img src="photos/29-oled-fx.png" width="280" alt="The punch-in master effects overlay, with the active effect highlighted"><br><sub>Effects overlay</sub></td>
-<td width="33%" align="center"><img src="photos/30-oled-minigame.png" width="280" alt="ABYSS RUN rendered natively in the OLED framebuffer"><br><sub>ABYSS RUN on the OLED</sub></td>
-<td width="33%" align="center"><img src="photos/31-oled-boot.png" width="280" alt="The boot splash as it appears on the OLED"><br><sub>Boot splash</sub></td>
-<td width="33%" align="center"><img src="photos/32-pelican-case.png" width="280" alt="The marine carrying case around the device, with its TPU rim gasket and cam latches"><br><sub>Carrying case</sub></td>
-<td width="33%" align="center"><img src="photos/33-pelican-exploded.png" width="280" alt="Exploded view of the case: the lower tub, the upper lid and the two cam draw latches"><br><sub>Case parts</sub></td>
-<td width="33%" align="center"><img src="photos/34-pelican-print-cards.png" width="280" alt="The case parts laid out for printing, with their bed orientation"><br><sub>Case print cards</sub></td>
-<td width="33%" align="center"><img src="photos/35-idle-screensaver.gif" width="280" alt="The animated underwater screensaver that runs when the instrument is idle"><br><sub>Idle screensaver</sub></td>
-<td width="33%" align="center"><img src="photos/36-art-angler.png" width="280" alt="The 1-bit anglerfish sprite"><br><sub>Angler</sub></td>
-<td width="33%" align="center"><img src="photos/37-art-clam.png" width="280" alt="The 1-bit clam sprite"><br><sub>Clam</sub></td>
-<td width="33%" align="center"><img src="photos/38-art-cthulu.png" width="280" alt="The 1-bit Cthulhu sprite"><br><sub>Cthulhu</sub></td>
-<td width="33%" align="center"><img src="photos/39-art-jellyfish.png" width="280" alt="The 1-bit jellyfish sprite"><br><sub>Jellyfish</sub></td>
-<td width="33%" align="center"><img src="photos/40-art-manta.png" width="280" alt="The 1-bit manta ray sprite"><br><sub>Manta ray</sub></td>
-<td width="33%" align="center"><img src="photos/41-art-nautilus.png" width="280" alt="The 1-bit nautilus sprite"><br><sub>Nautilus</sub></td>
-<td width="33%" align="center"><img src="photos/42-art-seahorse.png" width="280" alt="The 1-bit seahorse sprite"><br><sub>Seahorse</sub></td>
-<td width="33%" align="center"><img src="photos/43-art-shark.png" width="280" alt="The 1-bit shark sprite"><br><sub>Shark</sub></td>
-<td width="33%" align="center"><img src="photos/44-art-squid.png" width="280" alt="The 1-bit squid sprite"><br><sub>Squid</sub></td>
-<td width="33%" align="center"><img src="photos/45-art-swordfish.png" width="280" alt="The 1-bit swordfish sprite"><br><sub>Swordfish</sub></td>
 <td width="33%" align="center"><img src="photos/46-art-treasure.png" width="280" alt="The 1-bit treasure chest sprite"><br><sub>Treasure</sub></td>
 <td width="33%" align="center"><img src="photos/47-art-turtle.png" width="280" alt="The 1-bit turtle sprite"><br><sub>Turtle</sub></td>
 <td width="33%" align="center"><img src="photos/48-art-crab.png" width="280" alt="The 1-bit crab sprite"><br><sub>Crab</sub></td>
-<td width="33%" align="center"><img src="photos/49-art-dolphin.png" width="280" alt="The 1-bit dolphin sprite"><br><sub>Dolphin</sub></td>
-<td width="33%" align="center"><img src="photos/50-art-moray.png" width="280" alt="The 1-bit moray eel sprite"><br><sub>Moray eel</sub></td>
-<td width="33%" align="center"><img src="photos/51-art-whale.png" width="280" alt="The 1-bit whale sprite"><br><sub>Whale</sub></td>
 </tr>
 <tr>
-<td width="33%" align="center"><img src="photos/01-device-front.jpg" width="280" alt="The assembled DEEP-C seen from the front, showing the yellow faceplate with the DEEP-C lettering and submarine icon, the recessed OLED, the speaker grille and the two four-by-four silicone key grids"><br><sub>The finished faceplate</sub></td>
-<td width="33%" align="center"><img src="photos/02-device-rear.jpg" width="280" alt="The rear of the enclosure, an unbroken yellow skin inside the dark grey perimeter bumper, with the paperclip reset aperture at the lower left"><br><sub>Rear skin</sub></td>
-<td width="33%" align="center"><img src="photos/03-device-top.jpg" width="280" alt="The top edge of the finished unit, carrying the flush 3.5 mm audio jack, the power rocker and the USB-C port"><br><sub>Top edge</sub></td>
-<td width="33%" align="center"><img src="photos/04-interior-modules.jpg" width="280" alt="The enclosure interior with the USB-C charger and boost board, the class-D amplifier, the fuel gauge, the audio jack and the LiPo cell sitting in their printed bays"><br><sub>Internals</sub></td>
-<td width="33%" align="center"><img src="photos/05-interior-fitted.jpg" width="280" alt="The same interior with the OLED on its standoffs and both silicone keypads seated on the controller board, the display running the sonar sweep"><br><sub>Display and keypads fitted</sub></td>
-<td width="33%" align="center"><img src="photos/06-assembled-model.png" width="280" alt="The assembled multi-material 3D model of the enclosure with the yellow faceplate and dark grey chassis"><br><sub>Assembled model</sub></td>
-<td width="33%" align="center"><img src="photos/07-device-mockup.png" width="280" alt="Overall view of the finished device as a CAD render"><br><sub>Device mockup</sub></td>
-<td width="33%" align="center"><img src="photos/08-exploded-enclosure.png" width="280" alt="Exploded CAD assembly showing the faceplate, the button grid and bezel, and the combined chassis and rear skin"><br><sub>Exploded assembly</sub></td>
-<td width="33%" align="center"><img src="photos/09-print-cards.png" width="280" alt="Each printed part shown with its print orientation and nozzle assignment"><br><sub>Print cards</sub></td>
-<td width="33%" align="center"><img src="photos/10-fitment-map.png" width="280" alt="Internal hardware fitment map, with the Z-height of every module inside the chassis"><br><sub>Fitment map</sub></td>
-<td width="33%" align="center"><img src="photos/11-system-architecture.png" width="280" alt="System architecture and wiring overview across the four schematic sections"><br><sub>System architecture</sub></td>
-<td width="33%" align="center"><img src="photos/12-power-charging.png" width="280" alt="Section 1: the LiPo, the MAX17048 fuel gauge, the bq25185 charger with its 5 V boost, and the power rocker wired to the enable pin"><br><sub>Power and charging</sub></td>
-<td width="33%" align="center"><img src="photos/13-mcu-usb.png" width="280" alt="Section 2: the NeoTrellis M4 Express with the internal micro-USB plug carrying USB-C charging and data into the board"><br><sub>MCU and USB data</sub></td>
-<td width="33%" align="center"><img src="photos/14-i2c-bus.png" width="280" alt="Section 3: the shared 400 kHz I2C bus running from the controller to the fuel gauge and on to the OLED"><br><sub>I2C display and gauge</sub></td>
-<td width="33%" align="center"><img src="photos/15-audio-amp.png" width="280" alt="Section 4: the TRS pigtail, the switched 3.5 mm breakout, the passive stereo-to-mono summing network and the class-D amplifier"><br><sub>Audio out and amplifier</sub></td>
-<td width="33%" align="center"><img src="photos/16-emu-overview.png" width="280" alt="The desktop emulator showing the four-track pattern overview"><br><sub>Emulator overview</sub></td>
-<td width="33%" align="center"><img src="photos/17-emu-lead.png" width="280" alt="The emulator's lead sequencer view"><br><sub>Lead sequencer</sub></td>
-<td width="33%" align="center"><img src="photos/18-emu-bass.png" width="280" alt="The emulator's bass view with the on-screen keyboard and root scale"><br><sub>Bass view</sub></td>
-<td width="33%" align="center"><img src="photos/19-emu-drum.png" width="280" alt="The emulator's drum view, showing the per-voice step matrix"><br><sub>Drum step matrix</sub></td>
-<td width="33%" align="center"><img src="photos/20-emu-boot.png" width="280" alt="The emulator's boot splash and sonar sweep"><br><sub>Boot splash</sub></td>
-<td width="33%" align="center"><img src="photos/21-emu-minigame.png" width="280" alt="The ABYSS RUN mini-game running inside the emulator's display panel"><br><sub>ABYSS RUN</sub></td>
-<td width="33%" align="center"><img src="photos/22-oled-overview.png" width="280" alt="The four-track pattern overview as drawn on the 128 by 64 OLED"><br><sub>Track overview</sub></td>
-<td width="33%" align="center"><img src="photos/23-oled-lead.png" width="280" alt="The lead track scene, a submarine sonar display"><br><sub>Lead scene</sub></td>
-<td width="33%" align="center"><img src="photos/24-oled-bass.png" width="280" alt="The bass track scene, an abyssal diver"><br><sub>Bass scene</sub></td>
-<td width="33%" align="center"><img src="photos/25-oled-pad.png" width="280" alt="The pad track scene, a jellyfish reef"><br><sub>Pad scene</sub></td>
-<td width="33%" align="center"><img src="photos/26-oled-drums.png" width="280" alt="The drum track scene, a submarine cockpit"><br><sub>Drum scene</sub></td>
-<td width="33%" align="center"><img src="photos/27-oled-drum-kit.png" width="280" alt="The drum kit browser, listing the hybrid sampled and synthesised kits"><br><sub>Drum kit browser</sub></td>
-<td width="33%" align="center"><img src="photos/28-oled-sound-select.png" width="280" alt="The sound browser, with the 1-bit marine creatures standing in for each engine"><br><sub>Sound browser</sub></td>
-<td width="33%" align="center"><img src="photos/29-oled-fx.png" width="280" alt="The punch-in master effects overlay, with the active effect highlighted"><br><sub>Effects overlay</sub></td>
-<td width="33%" align="center"><img src="photos/30-oled-minigame.png" width="280" alt="ABYSS RUN rendered natively in the OLED framebuffer"><br><sub>ABYSS RUN on the OLED</sub></td>
-<td width="33%" align="center"><img src="photos/31-oled-boot.png" width="280" alt="The boot splash as it appears on the OLED"><br><sub>Boot splash</sub></td>
-<td width="33%" align="center"><img src="photos/32-pelican-case.png" width="280" alt="The marine carrying case around the device, with its TPU rim gasket and cam latches"><br><sub>Carrying case</sub></td>
-<td width="33%" align="center"><img src="photos/33-pelican-exploded.png" width="280" alt="Exploded view of the case: the lower tub, the upper lid and the two cam draw latches"><br><sub>Case parts</sub></td>
-<td width="33%" align="center"><img src="photos/34-pelican-print-cards.png" width="280" alt="The case parts laid out for printing, with their bed orientation"><br><sub>Case print cards</sub></td>
-<td width="33%" align="center"><img src="photos/35-idle-screensaver.gif" width="280" alt="The animated underwater screensaver that runs when the instrument is idle"><br><sub>Idle screensaver</sub></td>
-<td width="33%" align="center"><img src="photos/36-art-angler.png" width="280" alt="The 1-bit anglerfish sprite"><br><sub>Angler</sub></td>
-<td width="33%" align="center"><img src="photos/37-art-clam.png" width="280" alt="The 1-bit clam sprite"><br><sub>Clam</sub></td>
-<td width="33%" align="center"><img src="photos/38-art-cthulu.png" width="280" alt="The 1-bit Cthulhu sprite"><br><sub>Cthulhu</sub></td>
-<td width="33%" align="center"><img src="photos/39-art-jellyfish.png" width="280" alt="The 1-bit jellyfish sprite"><br><sub>Jellyfish</sub></td>
-<td width="33%" align="center"><img src="photos/40-art-manta.png" width="280" alt="The 1-bit manta ray sprite"><br><sub>Manta ray</sub></td>
-<td width="33%" align="center"><img src="photos/41-art-nautilus.png" width="280" alt="The 1-bit nautilus sprite"><br><sub>Nautilus</sub></td>
-<td width="33%" align="center"><img src="photos/42-art-seahorse.png" width="280" alt="The 1-bit seahorse sprite"><br><sub>Seahorse</sub></td>
-<td width="33%" align="center"><img src="photos/43-art-shark.png" width="280" alt="The 1-bit shark sprite"><br><sub>Shark</sub></td>
-<td width="33%" align="center"><img src="photos/44-art-squid.png" width="280" alt="The 1-bit squid sprite"><br><sub>Squid</sub></td>
-<td width="33%" align="center"><img src="photos/45-art-swordfish.png" width="280" alt="The 1-bit swordfish sprite"><br><sub>Swordfish</sub></td>
-<td width="33%" align="center"><img src="photos/46-art-treasure.png" width="280" alt="The 1-bit treasure chest sprite"><br><sub>Treasure</sub></td>
-<td width="33%" align="center"><img src="photos/47-art-turtle.png" width="280" alt="The 1-bit turtle sprite"><br><sub>Turtle</sub></td>
-<td width="33%" align="center"><img src="photos/48-art-crab.png" width="280" alt="The 1-bit crab sprite"><br><sub>Crab</sub></td>
 <td width="33%" align="center"><img src="photos/49-art-dolphin.png" width="280" alt="The 1-bit dolphin sprite"><br><sub>Dolphin</sub></td>
 <td width="33%" align="center"><img src="photos/50-art-moray.png" width="280" alt="The 1-bit moray eel sprite"><br><sub>Moray eel</sub></td>
 <td width="33%" align="center"><img src="photos/51-art-whale.png" width="280" alt="The 1-bit whale sprite"><br><sub>Whale</sub></td>
