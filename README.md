@@ -139,6 +139,14 @@ The enclosure is printed and assembled, the modules are fitted in their bays and
 
 The real device, the mechanical and electrical design, the firmware, and the hand-drawn 1-bit artwork set.
 
+The instrument idles on an animated 1-bit underwater scene:
+
+<div align="center">
+
+<img src="photos/52-idle-screensaver.gif" width="280" alt="The animated underwater screensaver that runs when the instrument is idle">
+
+</div>
+
 <div align="center">
 
 <table>
@@ -199,7 +207,7 @@ The real device, the mechanical and electrical design, the firmware, and the han
 </tr>
 <tr>
 <td width="33%" align="center"><img src="photos/34-pelican-print-cards.png" width="280" alt="The case parts laid out for printing, with their bed orientation"><br><sub>Case print cards</sub></td>
-<td width="33%" align="center"><img src="photos/35-idle-screensaver.gif" width="280" alt="The animated underwater screensaver that runs when the instrument is idle"><br><sub>Idle screensaver</sub></td>
+<td width="33%" align="center"><img src="photos/35-idle-still.png" width="280" alt="A still frame of the 1-bit idle screensaver that runs when the instrument is left alone"><br><sub>Idle screensaver</sub></td>
 <td width="33%" align="center"><img src="photos/36-art-angler.png" width="280" alt="The 1-bit anglerfish sprite"><br><sub>Angler</sub></td>
 </tr>
 <tr>
