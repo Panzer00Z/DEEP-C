@@ -6,7 +6,7 @@
 
 <p><img src="https://img.shields.io/badge/In%20progress%20-%20enclosure%20and%20internals%20assembled,%20awaiting%20final%20wiring-9a6700" alt="In progress - enclosure and internals assembled, awaiting final wiring" height="20"></p>
 
-<p><img src="https://img.shields.io/badge/SAMD51-8250df" alt="SAMD51" height="20"> <img src="https://img.shields.io/badge/Synthesizer-8250df" alt="Synthesizer" height="20"> <img src="https://img.shields.io/badge/Sequencer-8250df" alt="Sequencer" height="20"> <img src="https://img.shields.io/badge/KiCad-8250df" alt="KiCad" height="20"> <img src="https://img.shields.io/badge/3D%20Printing-8250df" alt="3D Printing" height="20"> <img src="https://img.shields.io/badge/Firmware-8250df" alt="Firmware" height="20"> <img src="https://img.shields.io/badge/MIDI-8250df" alt="MIDI" height="20"></p>
+<p><img src="https://img.shields.io/badge/SAMD51-8250df" alt="SAMD51" height="20"> <img src="https://img.shields.io/badge/Synthesizer-8250df" alt="Synthesizer" height="20"> <img src="https://img.shields.io/badge/Sequencer-8250df" alt="Sequencer" height="20"> <img src="https://img.shields.io/badge/KiCad-8250df" alt="KiCad" height="20"> <img src="https://img.shields.io/badge/Fusion%20360-8250df" alt="Fusion 360" height="20"> <img src="https://img.shields.io/badge/3D%20Printing-8250df" alt="3D Printing" height="20"> <img src="https://img.shields.io/badge/Firmware-8250df" alt="Firmware" height="20"> <img src="https://img.shields.io/badge/MIDI-8250df" alt="MIDI" height="20"></p>
 
 <img src="photos/01-device-front.jpg" width="880" alt="The assembled DEEP-C seen from the front, showing the yellow faceplate with the DEEP-C lettering and submarine icon, the recessed OLED, the speaker grille and the two four-by-four silicone key grids">
 
@@ -22,7 +22,7 @@
 | **Started** | November 2026 |
 | **Status** | In progress - enclosure and internals assembled, awaiting final wiring |
 | **Core hardware** | Adafruit NeoTrellis M4 Express (ATSAMD51G19A), 2.42 inch SSD1309 OLED, dual 4x4 silicone NeoPixel keypad, MAX17048 fuel gauge, PAM8302A class-D amplifier, 2000 mAh LiPo |
-| **Design tools** | KiCad 10, Python parametric CAD, OpenSCAD, Bambu Studio, C++ firmware, Python and Pygame emulator |
+| **Design tools** | KiCad 10, Fusion 360, Python parametric CAD, OpenSCAD, Bambu Studio, C++ firmware, Python and Pygame emulator |
 | **Scope** | Schematic capture, parametric enclosure design, firmware architecture, pixel art, hardware emulation and assembly |
 
 ## Overview
@@ -68,7 +68,7 @@ The last decision was about how to work. The firmware was written against a desk
 | Four NVIC priority tiers | Audio DMA sits at priority 0, the millisecond timebase at 1, I2C at 3 and the synthesis block at 7. Display traffic and software DSP therefore cannot delay the audio refill and cause a dropout. |
 | DMA-driven NeoPixels instead of the stock library | Bit-banging 32 WS2812 pixels needs about 960 microseconds with interrupts off, which is a third of an audio block. The stock SAMD51 library also reconfigures GCLK5 and breaks the PLL reference, so the driver was written against GCLK1 with three DMA descriptors toggling the output port. |
 | Dirty-page OLED flushing | Sending the whole 1 KB framebuffer over I2C takes about 25 ms, which is nine times an audio block. The UI keeps a shadow copy and pushes at most one 128 byte page per loop pass. |
-| Parametric CAD generated from Python | Every clearance, pocket and standoff is a parameter, so the fitment can be checked by re-running the generator rather than by eyeballing a mesh. The same generator emits the printable STLs and the multi-material renders. |
+| Parametric CAD in Fusion 360, driven by Python generators | Every clearance, pocket and standoff is a parameter, so the fitment can be checked by re-running the generator rather than by eyeballing a mesh. The geometry is modelled in Fusion 360 and the parametric generators emit the printable STLs and the multi-material renders. |
 | Firmware developed against a desktop emulator | The emulator links the same C++ classes as the firmware, so the sequencer, the audio engine and the display can be exercised and iterated without flashing hardware on every change. |
 
 ### Key components
@@ -93,7 +93,8 @@ The last decision was about how to work. The firmware was written against a desk
 | Tool | Category | What it was used for |
 |---|---|---|
 | KiCad 10 | EDA | Schematic capture. The design is captured as a four-sheet hierarchical schematic - power and charging, MCU and USB, I2C display and gauge, audio out and amplifier - checked with the ERC command line tool across the root sheet and all four sub-sheets with zero errors and zero warnings. |
-| Python | 3D CAD and tooling | The parametric generators for the enclosure and the carrying case, and the Pygame chassis that drives the desktop emulator. |
+| Fusion 360 | 3D CAD | The mechanical design of the enclosure and the marine carrying case - the two-colour faceplate, the stepped OLED bezel, the battery pocket and the internal component bays - and the assembled multi-material model and the renders shown in the gallery. |
+| Python | 3D CAD and tooling | The parametric generators behind the enclosure and the carrying case, which turn the dimensions into the printable meshes, and the Pygame chassis that drives the desktop emulator. |
 | OpenSCAD | 3D CAD | The companion model of the enclosure geometry, used to cross-check the generated solids. |
 | Bambu Studio | Fabrication | Slicing the multi-material parts for the X1C, including the AMS colour swaps that keep the yellow rear skin to four layers. |
 | C++ | Firmware | The instrument itself - the sequencer, the audio engine, the display UI and the LED mapper, built for the SAMD51 with the ARM GCC toolchain and the Raspberry Pi Pico SDK. |
